@@ -1,5 +1,7 @@
 # In This Town: Varanth
 
+> **Current series: [In This Town: SCP](SCP-SERIES.md).** One SCP, one town, one rule per episode. The Varanth story below is on hold; its files and videos are kept.
+
 Vertical animated shorts that connect the chapters of *Varanth: The Primordial War Emperor*.
 Each chapter becomes one "town" with one strange rule, and its last line opens the next town.
 
@@ -25,6 +27,8 @@ Rebuild an episode (needs `npm i three @fontsource/lilita-one`, Playwright, ffmp
     node src/render.mjs ep01 frames/ep01 4 30
     python src/audio.py . voice frames/ep01.cues.json ep01 frames/ep01.wav
     CRF=24 PRESET=fast VF="hqdn3d=1.5:1.5:3:3" src/encode.sh frames/ep01 frames/ep01.wav out/ch01-the-awakening-of-cataclysm.mp4 30
+
+To re-time one episode and leave the others alone, run `src/timeline.py` with `ONLY=<episode>`.
 
 ## Continuity after Chapter 1
 

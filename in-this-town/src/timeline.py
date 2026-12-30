@@ -39,10 +39,12 @@ def align(k,text):
         if len(W)==len(w): return k,[[x,y.start,y.end] for x,y in zip(w,W)],dur
         print('fallback',k,len(segs),n,len(W)); L=np.cumsum([0]+[len(x)+1.5 for x in w]); L=L/L[-1]*dur; out=[[x,L[i],L[i+1]] for i,x in enumerate(w)]
     return k,out,dur
-jobs=[(f'{e}/{i}',t) for e,v in EP.items() for i,t in [l[:2] for l in v['lines']]]
+ONLY=os.environ.get('ONLY') # rebuild one episode and keep the others as they are
+jobs=[(f'{e}/{i}',t) for e,v in EP.items() if not ONLY or e==ONLY for i,t in [l[:2] for l in v['lines']]]
 with ThreadPoolExecutor(4) as ex: R={k:(o,d) for k,o,d in ex.map(lambda j:align(*j),jobs)}
-T={}
+T=json.load(open(P+'/timeline.json')) if ONLY else {}
 for n,(e,v) in enumerate(EP.items()):
+    if ONLY and e!=ONLY: continue
     t=.12; shots=[]; chunks=[]; vo=[]
     for li,(i,text,*sp) in enumerate(v['lines']):
         o,d=R[f'{e}/{i}']; vo.append([i,round(t,3)]); cur=[]

@@ -22,7 +22,7 @@ Rebuild an episode (needs `npm i three @fontsource/lilita-one`, Playwright, ffmp
     python src/timeline.py . voice
     node src/render.mjs ep01 frames/ep01 4 30
     python src/audio.py . voice frames/ep01.cues.json ep01 frames/ep01.wav
-    src/encode.sh frames/ep01 frames/ep01.wav out/ch01-before-the-sun-goes-down.mp4 30
+    CRF=24 PRESET=fast VF="hqdn3d=1.5:1.5:3:3" src/encode.sh frames/ep01 frames/ep01.wav out/ch01-before-the-sun-goes-down.mp4 30
 
 ## Continuity after Chapter 1
 

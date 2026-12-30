@@ -1,38 +1,49 @@
 {
  "ep01": {
   "chapter": 1,
-  "title": "The Town That Couldn't Keep Its Monsters",
-  "nodes": [
-   "ASHMERE",
-   "VALCREST",
-   "?",
-   ""
-  ],
+  "title": "Before the Sun Goes Down",
+  "look": "toy",
   "lines": [
    [
-    "poor",
-    "In this town, the men who kill the monsters stay poor."
+    "rule",
+    "In this town, you have to sell the monster before the sun goes down."
    ],
    [
-    "rich",
-    "And the man who buys them gets rich."
+    "matter",
+    "No matter what."
    ],
    [
-    "boar",
-    "This is an Ironback Boar."
+    "hug",
+    "One guy tried to keep his."
    ],
    [
-    "cost",
-    "It cost six men their lives."
+    "house",
+    "So we had to move his whole house."
+   ],
+   [
+    "bed",
+    "Another guy hid one in his bed."
+   ],
+   [
+    "wife",
+    "His wife did not like that."
+   ],
+   [
+    "im",
+    "I'm Kael."
+   ],
+   [
+    "dad",
+    "And my dad kills the monsters."
+   ],
+   [
+    "same",
+    "And every time, the same man shows up with the same smile."
    ],
    [
     "seventy",
-    "Seventy crowns.",
+    "Seventy crowns!",
     "halden"
-   ],
-   [
-    "family",
-    "That's Darius Draven. And that's his son, Kael."
    ],
    [
     "worth",
@@ -40,63 +51,82 @@
     "darius"
    ],
    [
-    "keepit",
+    "keep",
     "Then keep it.",
     "halden"
    ],
    [
-    "rot",
-    "But nobody in this town can keep it. Nothing here stops it rotting. Nothing here can carry it away."
+    "cant",
+    "But we can't keep it."
    ],
    [
-    "take",
-    "So Darius took the seventy."
+    "yes",
+    "So my dad always says yes."
+   ],
+   [
+    "big",
+    "This time, it was a really big one."
+   ],
+   [
+    "six",
+    "And six men didn't come home."
+   ],
+   [
+    "mom",
+    "My mom splits the money."
    ],
    [
     "five",
-    "Five crowns to each family. For now.",
-    "amara"
+    "Five crowns for every family."
    ],
    [
-    "wage",
-    "That was the price of a life."
+    "twice",
+    "She counted it twice."
+   ],
+   [
+    "count",
+    "It was still five."
    ],
    [
     "carriage",
-    "Then an Imperial carriage rolled through the gate."
+    "Then a carriage came, and everybody bowed."
    ],
    [
-    "bow",
-    "And every warrior in town bowed."
+    "never",
+    "Even my dad. And my dad never bows."
    ],
    [
-    "magi",
-    "This world has almost five billion people. Only twelve thousand of them can use magic."
+    "magic",
+    "Only twelve thousand people in the whole world can use magic."
    ],
    [
-    "test",
-    "So forty-three people lined up to touch the crystal."
+    "lady",
+    "And this lady was one of them."
+   ],
+   [
+    "line",
+    "So forty-three of us lined up to touch her crystal."
    ],
    [
     "fail",
     "Nothing. Nothing. Nothing."
    ],
    [
-    "touch",
-    "Then Kael touched it."
+    "turn",
+    "Then it was my turn."
    ],
    [
     "eight",
-    "Fire. Light. Lightning. Stone. Magma. Wind. The ground shook. And something burned white, like a piece of the sun."
+    "It turned red. Then gold. Then purple. Then the rocks started floating. Then the floor started shaking. And then it got as bright as the sun."
    ],
    [
     "out",
-    "Everyone out. Now.",
+    "Everyone out! Now!",
     "elara"
    ],
    [
     "streams",
-    "Most of us begin with two streams of thought. You have thirty-two.",
+    "Most people can think two thoughts at once. You can think thirty-two.",
     "elara"
    ],
    [
@@ -110,57 +140,90 @@
     "elara"
    ],
    [
-    "ember",
-    "So he tried one small flame."
+    "flame",
+    "So I tried to make one tiny flame."
    ],
    [
     "plate",
-    "She gave him a golden plate. And just like that, the hunter's son was a noble."
+    "She gave me a gold plate with my name on it."
    ],
    [
-    "party",
-    "The whole house celebrated."
+    "noble",
+    "That means I'm a noble now."
    ],
    [
-    "walk",
-    "But Kael went back to the merchant, with one question."
+    "cried",
+    "My mom cried."
    ],
    [
-    "real",
-    "What will you really sell it for?",
+    "dust",
+    "My dad said it was just dust."
+   ],
+   [
+    "boar",
+    "But I kept thinking about that boar."
+   ],
+   [
+    "ask",
+    "So I asked the man one question."
+   ],
+   [
+    "sell",
+    "What will you sell it for?",
     "kael"
    ],
    [
     "two",
-    "Two hundred. Perhaps more.",
+    "Two hundred. Maybe more.",
     "halden"
    ],
    [
-    "have",
-    "What do you have that we don't?",
+    "gave",
+    "But you gave us seventy.",
     "kael"
    ],
    [
-    "wagon",
-    "A way to keep it fresh. And a way to move it.",
+    "cold",
+    "Because I can keep it cold. And you can't.",
     "halden"
    ],
    [
-    "secret",
-    "That was the whole secret. It was never about killing the monster. It was about keeping it."
+    "got",
+    "And that's when I got it."
+   ],
+   [
+    "fair",
+    "He never had to be fair."
+   ],
+   [
+    "sundown",
+    "He just had to wait for the sun to go down."
    ],
    [
     "leave",
-    "In seven days, Kael would leave for a city where even the walls are magic."
+    "In seven days, I leave for a city where even the walls are magic."
    ],
    [
-    "vow",
-    "But first, he made this town a promise."
+    "oneday",
+    "But one day, that man is going to come back with the same smile."
    ],
    [
-    "last",
-    "The men who kill the monsters won't stay poor.",
-    "kael"
+    "again",
+    "Seventy crowns!",
+    "halden"
+   ],
+   [
+    "sunset",
+    "And the sun is going to go down."
+   ],
+   [
+    "say",
+    "And my dad is going to say,"
+   ],
+   [
+    "no",
+    "No thanks. We'll keep it.",
+    "darius"
    ]
   ]
  },

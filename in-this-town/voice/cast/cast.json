@@ -1,0 +1,22 @@
+{
+ "kael": {
+  "seed": 1,
+  "text": "In this town, you have to sell the monster before the sun goes down. No matter what. One guy tried to keep his. So we had to move his whole house.",
+  "instruct": "Male, about twenty years old, American accent. A warm, youthful, slightly husky voice with a natural conversational tone, like a kind big brother telling a true story to a friend. Playful and curious, gentle deadpan humour, expressive ups and downs in pitch, clear diction, unhurried."
+ },
+ "halden": {
+  "seed": 2,
+  "text": "Seventy crowns! Then keep it. Two hundred. Maybe more. Because I can keep it cold. And you can't. Seventy crowns!",
+  "instruct": "Male merchant in his fifties, British accent, plump and jolly, bright theatrical tenor voice. Over-cheerful salesman with a smug smile, sing-song, big swoops in pitch, playful and slightly sly. Clear pauses between each sentence."
+ },
+ "darius": {
+  "seed": 3,
+  "text": "It's worth more than that. No thanks. We'll keep it.",
+  "instruct": "Black American man in his fifties, very deep, gravelly bass voice, a tired but proud veteran and gentle father. Slow, quiet and firm, warm underneath. Clear pause between sentences."
+ },
+ "elara": {
+  "seed": 3,
+  "text": "Everyone out! Now! Most people can think two thoughts at once. You can think thirty-two. Today? None.",
+  "instruct": "Woman in her thirties, elegant British accent, crisp clear alto voice, cool and commanding noblewoman. First she shouts an urgent order, then speaks calmly, fascinated, with dry deadpan humour. Clear pauses between each sentence."
+ }
+}

@@ -1,7 +1,7 @@
 """Mix one episode: narration + effects placed on the visual cues + a synthesised score.
 audio.py <root> <vo dir> <cues.json> <ep> <out.wav>"""
 import sys,json,numpy as np,soundfile as sf
-from scipy.signal import butter,sosfilt,resample_poly,fftconvolve
+from scipy.signal import butter,sosfilt,lfilter,resample_poly,fftconvolve
 root,vo,cues,ep,outf=sys.argv[1:6]; R=48000
 T=json.load(open(root+'/timeline.json'))[ep]; N=int(T['dur']*R); rnd=np.random.default_rng(7)
 t_=lambda d:np.arange(int(d*R))/R
@@ -109,25 +109,86 @@ def pluck(n):
     t=t_(1.4); f=hz(n); return (np.sin(2*np.pi*f*t)+.4*np.sin(4*np.pi*f*t)*np.exp(-t/.2)+.12*np.sin(6*np.pi*f*t)*np.exp(-t/.09))*np.exp(-t/.42)*np.minimum(1,t/.004)
 def taiko(g=1):
     t=t_(.9); return np.tanh(1.8*sweep(t,130,58,.05)*env(t,.002,.2)+.3*filt(noise(.9),None,1400)*env(t,.001,.03))*g
-SC={'ep01':dict(fight=[('carriage',None),('bow',None),('eight','r')],quiet=['cost','wage','ember']),'ep15':dict(fight=[('wolves',None),('wolfkill',None),('titan','r'),('pillars',None),('sky',None),('gap','r'),('eyes','r')],quiet=['still','measure'])}.get(ep,dict(fight=[],quiet=[]))
-bar=bt*4; k=0; t=0
-while t<T['dur']:
-    L,Q=pad(CH[k%4],bar+.9); i=int(t*R)
-    for c,x in enumerate((L,Q)): x=x[:N-i]; mus[i:i+len(x),c]+=x*.034
-    arp=[CH[k%4][j]+12 for j in(2,3,4,3,2,4,3,4)]
-    for j,n in enumerate(arp): put(mus,pluck(n),t+j*bt/2,.045,.4*(-1)**j)
-    t+=bar; k+=1
-def inside(t,ids): return any(st[i][0]<=t<sum(st[i]) for i in ids if i in st)
-F=[i for i,_ in SC['fight']]; b=0
-while b*bt/2<T['dur']:
-    t=b*bt/2
-    if inside(t,F): 
-        g={0:1,3:.55,4:.7,6:.6}.get(b%8)
-        if g: put(mus,taiko(),t,.3*g,0)
-        for m in range(2): put(mus,filt(noise(.05),5000)*np.exp(-t_(.05)/.012),t+m*bt/4,.03,.3)
-    b+=1
-for q in SC['quiet']:
-    if q in st: a,d=st[q]; i,j=int(a*R),int((a+d)*R); mus[i:j]*=.55
+# ---- toy-look score: a small band (ukulele, marimba, piano, bass, strings) that changes mood with the story
+def ks(n,d=1.6,g=.994,br=.5):
+    p=R/hz(n)-.5; k=int(p); fr=p-k; x=np.zeros(int(d*R)); b=rnd.uniform(-1,1,k); b=filt(np.tile(b,3),None,1800+br*5000)[k:2*k]; x[:k]=b-b.mean()
+    A=np.zeros(k+3); A[0]=1; A[k]=-g*.5*(1-fr); A[k+1]=-g*.5; A[k+2]=-g*.5*fr; y=lfilter([1],A,x); return norm(y)*np.minimum(1,t_(d)/.002)*np.minimum(1,(d-t_(d))/.1)
+def piano(n,d=2.6):
+    t=t_(d); f=hz(n); y=sum(a*np.sin(2*np.pi*f*h*np.sqrt(1+.0004*h*h)*t+h)*np.exp(-t*(1.1+.55*h)*(f/260)**.35) for h,a in((1,1),(2,.55),(3,.28),(4,.16),(5,.09),(6,.05))); return (y+.05*filt(noise(d),300,2500)*np.exp(-t/.012))*np.minimum(1,t/.004)*np.minimum(1,(d-t)/.3)*.6
+def marimba(n):
+    t=t_(.7); f=hz(n); return (np.sin(2*np.pi*f*t)*np.exp(-t/.17)+.35*np.sin(2*np.pi*4*f*t)*np.exp(-t/.035))*np.minimum(1,t/.002)
+def bell_(n):
+    t=t_(2.4); f=hz(n); return (np.sin(2*np.pi*f*t)*np.exp(-t/.7)+.3*np.sin(2*np.pi*3*f*t)*np.exp(-t/.22)+.12*np.sin(2*np.pi*5.4*f*t)*np.exp(-t/.09))*np.minimum(1,t/.003)
+def bass(n,d=.6):
+    t=t_(d); f=hz(n); return (np.sin(2*np.pi*f*t)+.3*np.sin(4*np.pi*f*t)*np.exp(-t/.12))*np.exp(-t/.38)*np.minimum(1,t/.006)*np.minimum(1,(d-t)/.05)
+def strings(ns,d,hi=1500):
+    t=t_(d); L=np.zeros_like(t); Q=np.zeros_like(t)
+    for n in ns:
+        for k,dt in enumerate((-.08,.03,.09)):
+            w=(hz(n+dt)*t+.0012*hz(n)*np.sin(2*np.pi*(4.7+.3*k)*t)/6+rnd.random())%1; q=2*w-1; L+=q*(1-.35*k); Q+=q*(.4+.3*k)
+    e=np.minimum(1,t/.45)*np.minimum(1,(d-t)/.6); return [filt(x,120,hi)*e for x in(L,Q)]
+shk=lambda:filt(noise(.07),5200)*np.exp(-t_(.07)/.018)
+CD=dict(C=(36,[60,64,67,72]),G=(43,[59,62,67,71]),Am=(45,[57,60,64,69]),F=(41,[57,60,65,69]),Dm=(38,[57,62,65,69]),E=(40,[56,59,64,68]),Em=(40,[59,64,67,71]))
+MOOD=[('rule','play'),('big','stop'),('six','sad'),('carriage','wonder'),('turn','hush'),('eight','epic'),('out','stop'),('streams','wonder'),('none','stop'),('flame','play'),('cried','warm'),('boar','tense'),('got','hush'),('leave','wonder'),('oneday','hush'),('sunset','sad'),('no','warm')]
+PR=dict(play=(116,'C G Am F C G F G'),sad=(66,'Am F C G'),wonder=(92,'F G Am C'),hush=(60,'Am F'),epic=(132,'Am F C G'),warm=(74,'F G C Am F G C C'),tense=(88,'Am Am Dm E'),stop=(60,'C'))
+TUNE=[(0,76),(1.5,79),(2,76),(3,74),(4,71),(5.5,74),(6,67),(8,72),(9.5,76),(10,72),(11,69),(12,65),(13,69),(14,72),(15,74)]
+def put2(x,t,g):
+    i=int(t*R)
+    for c in(0,1): q=x[c][:max(0,N-i)]; mus[i:i+len(q),c]+=q*g
+if T.get('look')=='toy':
+    B_=[(st[i][0],m) for i,m in MOOD if i in st]+[(T['dur'],None)]
+    for (a0,m),(a1,_) in zip(B_,B_[1:]):
+        bpm,ch=PR[m]; b=60/bpm; ch=ch.split(); k=0; end=a1-.02; M=mus; mus=np.zeros_like(M)
+        while a0+k*4*b<end and m!='stop':
+            t=a0+k*4*b; ba,ns=CD[ch[k%len(ch)]]; last=min(4*b,end-t)
+            if m=='play':
+                for j in(0,1.5,2,3): put(mus,bass(ba if j!=2 else ba+7),t+j*b,.12)
+                for j in range(8):
+                    if j in(1,3,4,6,7):
+                        for q,n in enumerate(ns if j%2 else ns[::-1]): put(mus,ks(n+12 if n<60 else n,.5,.985),t+j*b/2+q*.011,.032*(1.2 if j in(3,7) else .8),.35)
+                    put(mus,shk(),t+j*b/2,.018 if j%2 else .009,-.4)
+                for o,n in TUNE:
+                    if int(o//4)==k%4 and (k//4)%2==0: put(mus,marimba(n),t+(o%4)*b,.07,-.25)
+            elif m in('sad','warm'):
+                for j,q in enumerate((0,2,1,3,2,3,1,2)): put(mus,piano(ns[q]+(12 if m=='warm' and j%4==3 else 0),2.4),t+j*b/2,.06*(1.25 if j==0 else .85),.2*(-1)**j)
+                put(mus,piano(ba+12,3),t,.08); put2(strings([ba+12,ns[1],ns[2]],last+.6),t,.0085 if m=='sad' else .012)
+            elif m=='wonder':
+                for j,q in enumerate((0,1,2,3,2,1,3,2)): put(mus,bell_(ns[q]+12),t+j*b/2,.03,.45*(-1)**j)
+                put(mus,bass(ba,1.4),t,.12); put2(strings([ba+12]+ns[:3],last+.6,1100),t,.011)
+            elif m=='hush': put2(strings([ba,ba+12,ns[1]],last+.6,700),t,.013)
+            elif m=='tense':
+                for j in range(8):
+                    if j!=5: put(mus,ks([ba,ns[0],ns[1],ns[0],ba+12,ns[2],ns[1],ns[0]][j],.35,.96,.2),t+j*b/2,.075,.2*(-1)**j)
+                put2(strings([ba+12,ns[1]],last+.5,800),t,.008)
+            elif m=='epic':
+                u=min(1,(t-a0)/(a1-a0)); put2(strings([ba,ba+12]+ns+[n+12 for n in ns[:2]],last+.3,900+2600*u),t,.009+.009*u)
+                for j in range(8): put(mus,bell_(ns[j%4]+12),t+j*b/2,.02+.02*u,.4*(-1)**j)
+                for j in((0,1.5,2,3) if u<.5 else(0,.5,1,1.5,2,2.5,3,3.5)): put(mus,taiko(),t+j*b,.16+.16*u)
+            k+=1
+        i,j=int(a0*R),int(end*R); f=min(int(.12*R),(j-i)//3); tail=int(.35*R); w=np.ones(N); w[j:]=0; w[max(0,j-f):j]=np.linspace(1,.6,j-max(0,j-f)); e=w[j:j+tail]; e[:]=np.linspace(.6,0,tail)[:len(e)]; mus=M+mus*w[:,None]*dict(play=1.5,sad=2.9,wonder=2.1,hush=2.6,tense=3.6,warm=2.6,epic=1.15,stop=1)[m]
+    # last chord rings out under the fade
+    for q,n in enumerate((48,60,64,67,72,76)): put(mus,piano(n,4),max(0,T['dur']-3.0)+q*.045,.07)
+    SC=dict(fight=[],quiet=[])
+else:
+    SC={'ep15':dict(fight=[('wolves',None),('wolfkill',None),('titan','r'),('pillars',None),('sky',None),('gap','r'),('eyes','r')],quiet=['still','measure'])}.get(ep,dict(fight=[],quiet=[]))
+    bar=bt*4; k=0; t=0
+    while t<T['dur']:
+        L,Q=pad(CH[k%4],bar+.9); i=int(t*R)
+        for c,x in enumerate((L,Q)): x=x[:N-i]; mus[i:i+len(x),c]+=x*.034
+        arp=[CH[k%4][j]+12 for j in(2,3,4,3,2,4,3,4)]
+        for j,n in enumerate(arp): put(mus,pluck(n),t+j*bt/2,.045,.4*(-1)**j)
+        t+=bar; k+=1
+    def inside(t,ids): return any(st[i][0]<=t<sum(st[i]) for i in ids if i in st)
+    F=[i for i,_ in SC['fight']]; b=0
+    while b*bt/2<T['dur']:
+        t=b*bt/2
+        if inside(t,F): 
+            g={0:1,3:.55,4:.7,6:.6}.get(b%8)
+            if g: put(mus,taiko(),t,.3*g,0)
+            for m in range(2): put(mus,filt(noise(.05),5000)*np.exp(-t_(.05)/.012),t+m*bt/4,.03,.3)
+        b+=1
+    for q in SC['quiet']:
+        if q in st: a,d=st[q]; i,j=int(a*R),int((a+d)*R); mus[i:j]*=.55
 # short generated hall for effects + score
 ir=np.stack([filt(noise(1.7),200,5200)*np.exp(-t_(1.7)/.38) for _ in range(2)],1); ir/=np.sqrt((ir**2).sum(0))
 wet=lambda x,g:x+g*np.stack([fftconvolve(x[:,c],ir[:,c])[:N] for c in(0,1)],1)

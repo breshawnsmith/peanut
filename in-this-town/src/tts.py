@@ -2,7 +2,7 @@
 import json,sys,os,numpy as np,onnxruntime as ort,soundfile as sf
 from concurrent.futures import ThreadPoolExecutor
 root,model,cfg,vd,ep=sys.argv[1:6]
-CAST={None:('bm_george',1.04),'kael':('am_onyx',.95),'darius':('am_fenrir',.92),'halden':('bm_lewis',1.0),'elara':('bf_emma',1.0),'amara':('af_kore',.95)}
+CAST={None:('am_puck',.98),'kael':('am_puck',.96),'darius':('am_onyx',.9),'halden':('bm_fable',1.0),'elara':('bf_emma',.96)}
 vocab=json.load(open(cfg))['vocab'];ph=json.load(open(f'{root}/voice/{ep}.phonemes.json'));L=json.load(open(root+'/episodes.json'))[ep]['lines']
 V={n:np.fromfile(f'{vd}/{n}.bin',np.float32).reshape(-1,1,256) for n,_ in CAST.values()}
 o=ort.SessionOptions();o.intra_op_num_threads=1;s=ort.InferenceSession(model,o);N=[i.name for i in s.get_inputs()]

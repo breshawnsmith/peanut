@@ -87,8 +87,46 @@ def cheer():
     for _ in range(26):
         f=rnd.uniform(170,430)*(1+.18*np.sin(np.pi*np.minimum(1,t/rnd.uniform(.5,1.6))))*(1+.012*np.sin(2*np.pi*rnd.uniform(4,7)*t)); s=2*((np.cumsum(f)/R)%1)-1; F1=rnd.uniform(600,1000); x+=(filt(s,F1*.75,F1*1.3)+.5*filt(s,1100,1900))*np.minimum(1,np.maximum(0,t-rnd.uniform(0,.35))/.12)
     x=norm(x)+.18*norm(filt(noise(d),700,3500)); c=ticks(1.5,rnd.uniform(.2,2.2,70),lambda:filt(noise(.05),900,4500)*np.exp(-t_(.05)/.007))[:len(t)]; return norm((x+.5*c)*np.minimum(1,(d-t)/.9))
-FX={k:v for k,v in globals().items() if callable(v) and k in 'boom thud crack whoosh zap beam chime pop tick growl roar howl steps riser wind heart coin bell drag buzz squelch creak hooves step1 horn fizz sizzle slam shing cheer'.split()}
-G=dict(boom=.62,thud=.42,crack=.36,whoosh=.3,zap=.4,beam=.3,chime=.2,pop=.13,tick=.14,growl=.42,roar=.62,howl=.26,steps=.34,riser=.2,wind=.24,heart=.6,coin=.17,bell=.3,drag=.3,buzz=.12,squelch=.3,creak=.2,hooves=.3,step1=.3,horn=.2,fizz=.22,sizzle=.26,slam=.5,shing=.12,cheer=.26)
+# ---- SCP series
+def scrape1(d=.42,seed=0): # concrete dragged over stone: short
+    t=t_(d); g=.35+.65*np.abs(filt(noise(d),None,26))/.03; g=np.clip(g,0,1.6); return norm((filt(noise(d),90,700)*1.0+.55*filt(noise(d),900,2600))*g*np.minimum(1,t/.03)*np.minimum(1,(d-t)/.09)+.5*sweep(t,70,46,.1)*env(t,.01,.12))
+def scrape():
+    d=1.25; t=t_(d); g=np.clip(.3+.7*np.abs(filt(noise(d),None,14))/.022,0,1.7); return norm((filt(noise(d),80,620)+.5*filt(noise(d),900,2400))*g*np.minimum(1,t/.12)*np.minimum(1,(d-t)/.3))
+def blinkk():
+    t=t_(.16); return norm(sweep(t,190,70,.03)*env(t,.004,.03)+.25*filt(noise(.16),None,1200)*env(t,.002,.02))
+def rain():
+    d=5; t=t_(d); return norm((filt(noise(d),700,7000)*.6+filt(noise(d),200,900)*.5)*np.minimum(1,t/.25)*np.minimum(1,(d-t)/1.2))*.6
+def thunder():
+    d=3.4; t=t_(d); return norm(filt(noise(d),28,170)*(np.exp(-t/.9)+.5*np.exp(-((t-.9)/.4)**2))*np.minimum(1,t/.02)*3+.3*filt(noise(d),200,2200)*np.exp(-t/.12))
+def shutter():
+    x=np.zeros(int(.5*R)); 
+    for a,f in((0,2600),(.075,1700)): n=noise(.05)*np.exp(-t_(.05)/.006); n=filt(n,f*.5,f*2); i=int(a*R); x[i:i+len(n)]+=n
+    t=t_(.5); return norm(norm(x)+.12*np.sin(2*np.pi*(5200+1800*t)*t)*np.exp(-t/.2))
+def spray():
+    d=1.5; t=t_(d); g=((t<.5)|((t>.62)&(t<1.35)))*1.; g=filt(g,None,30); r_=ticks(.4,[0,.09,.17,.27],lambda:norm(filt(noise(.04),1500,5000)*np.exp(-t_(.04)/.006))); x=norm(filt(noise(d),3500,11000)*g); x[:len(r_)]+=.0*r_[:len(x)]; return norm(x)
+def hum():
+    d=3; t=t_(d); return norm(sum(np.sin(2*np.pi*f*t+f)*a for f,a in((60,.6),(120,1),(240,.5),(360,.3),(1200,.06)))*np.minimum(1,t/.1)*np.minimum(1,(d-t)/.4)*(1+.15*np.sign(np.sin(2*np.pi*7*t))))
+def fork():
+    t=t_(.5); return norm(sum(np.sin(2*np.pi*f*t)*np.exp(-t/d) for f,d in((2350,.09),(3920,.06),(5810,.04)))+.4*filt(noise(.5),2000,7000)*env(t,.001,.01))
+def inhale():
+    d=.95; t=t_(d); f=ticks(d,[0,.34,.62],lambda:filt(noise(.26),900,3600)*np.sin(np.pi*t_(.26)/.26)**1.5)[:len(t)]; return norm(f*(.4+.8*t/d))
+def achoo():
+    d=.75; t=t_(d); p=2*np.pi*np.cumsum(np.interp(t,[0,.09,.3,d],[210,330,190,120]))/R; v_=sum(np.sin(k*p)/k for k in range(1,14)); v_=(filt(v_,650,1100)+.6*filt(v_,1100,2200))*np.interp(t,[0,.02,.1,.13,.2,.42,d],[0,.8,.9,.1,1,.2,0]); n=filt(noise(d),2200,9000)*np.interp(t,[0,.09,.12,.2,.38,d],[0,0,1,.7,.15,0]); return norm(norm(v_)*.8+norm(n)*.8)
+def snap():
+    t=t_(.35); return norm(filt(noise(.35),500,3800)*(np.exp(-t/.008)+.6*np.exp(-np.abs(t-.045)/.007))+.6*sweep(t,160,60,.03)*env(t,.002,.05))
+def marker():
+    d=.42; t=t_(d); return norm(filt(noise(d),1800,5200)*(.6+.4*np.sin(2*np.pi*38*t))*np.minimum(1,t/.03)*np.minimum(1,(d-t)/.05))
+def lock():
+    return norm(ticks(.9,[0,.16,.38],lambda:norm(sum(np.sin(2*np.pi*f*t_(.22))*np.exp(-t_(.22)/.03) for f in(410,1130,2470))+filt(noise(.22),800,5000)*np.exp(-t_(.22)/.008)+sweep(t_(.22),140,60,.02)*np.exp(-t_(.22)/.05))))
+def mop_():
+    d=.55; t=t_(d); return norm(filt(noise(d),250,2100)*np.sin(np.pi*t/d)**1.4*(1+.4*np.sin(2*np.pi*21*t)))
+mop=mop_
+def drip():
+    t=t_(.4); return norm(sweep(t,900,1500,.018)*np.exp(-t/.03)+.3*np.sin(2*np.pi*620*t)*np.exp(-t/.05))
+def bucket():
+    t=t_(.8); return norm(sum(np.sin(2*np.pi*f*t)*np.exp(-t/d) for f,d in((540,.12),(1260,.08),(2210,.05)))*(1+.5*np.sin(2*np.pi*9*t))+.2*filt(noise(.8),1000,4000)*env(t,.002,.02))
+FX={k:v for k,v in globals().items() if callable(v) and k in 'boom thud crack whoosh zap beam chime pop tick growl roar howl steps riser wind heart coin bell drag buzz squelch creak hooves step1 horn fizz sizzle slam shing cheer scrape1 scrape blinkk rain thunder shutter spray hum fork inhale achoo snap marker lock mop drip bucket'.split()}
+G=dict(boom=.62,thud=.42,crack=.36,whoosh=.3,zap=.4,beam=.3,chime=.2,pop=.13,tick=.14,growl=.42,roar=.62,howl=.26,steps=.34,riser=.2,wind=.24,heart=.6,coin=.17,bell=.3,drag=.3,buzz=.12,squelch=.3,creak=.2,hooves=.3,step1=.3,horn=.2,fizz=.22,sizzle=.26,slam=.5,shing=.12,cheer=.26,scrape1=.5,scrape=.5,blinkk=.34,rain=.13,thunder=.55,shutter=.36,spray=.24,hum=.07,fork=.14,inhale=.3,achoo=.6,snap=.42,marker=.24,lock=.4,mop=.24,drip=.24,bucket=.16)
 def put(b,x,t,g=1,p=0):
     i=int(t*R)
     if i<0: x=x[-i:]; i=0
@@ -96,6 +134,7 @@ def put(b,x,t,g=1,p=0):
 fx=np.zeros((N,2)); C=json.load(open(cues)); st={s['id']:(s['start'],s['dur']) for s in C}
 for s in C:
     for t,k,g in s['cues']: put(fx,FX[k](),s['start']+t,g*G[k],rnd.uniform(-.35,.35) if k in('pop','tick','crack','beam','zap','growl') else 0)
+CUT=T.get('cut') or T.get('card')
 # ---- score: D minor, 84 bpm. pads always, drums only while a fight is on
 mus=np.zeros((N,2)); bt=60/84; hz=lambda m:440*2**((m-69)/12)
 CH=[[38,50,57,62,65],[34,46,53,58,62],[31,43,50,58,62],[33,45,52,57,61]]
@@ -129,7 +168,7 @@ def strings(ns,d,hi=1500):
     e=np.minimum(1,t/.45)*np.minimum(1,(d-t)/.6); return [filt(x,120,hi)*e for x in(L,Q)]
 shk=lambda:filt(noise(.07),5200)*np.exp(-t_(.07)/.018)
 CD=dict(C=(36,[60,64,67,72]),G=(43,[59,62,67,71]),Am=(45,[57,60,64,69]),F=(41,[57,60,65,69]),Dm=(38,[57,62,65,69]),E=(40,[56,59,64,68]),Em=(40,[59,64,67,71]))
-MOOD=[(a,m) for m,l in dict(dread='hook arrive threat night hand',sad='prep singular cheer evil',march='knight ladder duke',hush='first years line hours bottom',arc='magi hear streams plate',epic='eight vow',stop='out bleed silent',tense='wind sell').items() for a in l.split()]; MOOD.sort(key=lambda x:st.get(x[0],(1e9,))[0])
+MOOD=[(a,m) for m,l in dict(march='knight ladder duke',arc='magi hear streams plate',epic='eight vow',tense='wind sell a_shift a_coats a_turn a_move',play='a_say',dread='hook arrive threat night hand a_hook a_why a_floor a_watch',sad='prep singular cheer evil a_gone',hush='first years line hours bottom a_cole a_norm',stop='out bleed silent a_cold a_scrape a_last a_both').items() for a in l.split()]; MOOD.sort(key=lambda x:st.get(x[0],(1e9,))[0])
 PR=dict(play=(116,'C G Am F C G F G'),sad=(66,'Am F C G'),wonder=(92,'F G Am C'),hush=(60,'Am F'),epic=(132,'Am F C G'),warm=(74,'F G C Am F G C C'),tense=(88,'Am Am Dm E'),stop=(60,'C'),dread=(56,'Am Dm Am E'),march=(92,'Am F Dm E'),arc=(80,'Am F Dm E'))
 TUNE=[(0,76),(1.5,79),(2,76),(3,74),(4,71),(5.5,74),(6,67),(8,72),(9.5,76),(10,72),(11,69),(12,65),(13,69),(14,72),(15,74)]
 def put2(x,t,g):
@@ -175,7 +214,7 @@ if T.get('look')=='toy':
             k+=1
         i,j=int(a0*R),int(end*R); f=min(int(.12*R),(j-i)//3); tail=int(.35*R); w=np.ones(N); w[j:]=0; w[max(0,j-f):j]=np.linspace(1,.6,j-max(0,j-f)); e=w[j:j+tail]; e[:]=np.linspace(.6,0,tail)[:len(e)]; mus=M+mus*w[:,None]*dict(play=1.5,sad=2.9,wonder=2.1,hush=2.6,tense=3.6,warm=2.6,epic=1.15,stop=1,dread=2.0,march=1.5,arc=2.2)[m]
     # last chord rings out under the fade
-    if not T.get('cut'):
+    if not CUT:
      for q,n in enumerate((48,60,64,67,72,76)): put(mus,piano(n,4),max(0,T['dur']-3.0)+q*.045,.07)
     SC=dict(fight=[],quiet=[])
 else:
@@ -214,8 +253,8 @@ for i,t in T['vo']:
 v=v/np.sqrt((v[np.abs(v)>.01]**2).mean())*.15; v=np.tanh(v*1.25)/1.25
 e=np.sqrt(np.maximum(0,filt(v**2,None,5,1))); duck=1/(1+13*e)
 m=np.stack([v,v],1)*1.05+fx*duck[:,None]*.8+mus*duck[:,None]*1.25
-if T.get('cut'): # smash to black: everything stops at once, one low hit rings on
-    c=int((T['dur']-T['cut'])*R); m[c:]*=np.exp(-np.arange(N-c)/R/.012)[:,None]; q=boom()[:N-c]*.55; m[c:c+len(q)]+=q[:,None]
-f=int((.12 if T.get('cut') else .5)*R); m[-f:]*=np.linspace(1,0,f)[:,None]; m=np.tanh(m*.95)
+if CUT: # smash to black: everything stops at once, one low hit rings on
+    c=int((T['dur']-CUT)*R); m[c:]*=np.exp(-np.arange(N-c)/R/.012)[:,None]; q=boom()[:N-c]*.55; m[c:c+len(q)]+=q[:,None]
+f=int((.12 if CUT else .5)*R); m[-f:]*=np.linspace(1,0,f)[:,None]; m=np.tanh(m*.95)
 sf.write(outf,m*.97/np.abs(m).max(),R)
 rms=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1); print('voice',rms(v),'fx',rms(fx*duck[:,None]*.8),'music',rms(mus*duck[:,None]*1.25),'dur',N/R)

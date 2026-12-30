@@ -56,6 +56,8 @@ export class Stage{
  look(px,py,pz,tx,ty,tz,f=42,roll=0){const c=this.cam;c.position.set(px,py,pz);c.fov=f;c.up.set(sin(roll),cos(roll),0);c.lookAt(tx,ty,tz);c.updateProjectionMatrix();this.sky.position.copy(c.position)}
  shake(t,a,dur=.6){this.shakes.push([t,a,dur])}
  applyShake(t){let a=0;for(const[s,m,d]of this.shakes)if(t>=s&&t<s+d)a+=m*pow(1-(t-s)/d,2);const h=.0022*sin(t*1.9);const c=this.cam;c.rotateX(a*.03*sin(t*71)+h);c.rotateY(a*.03*sin(t*83+1)+.0025*sin(t*1.3));c.rotateZ(a*.02*sin(t*59+2))}
+ // where a point in the world lands on the finished picture
+ project(x,y,z,W,H){this.cam.updateMatrixWorld();const v=V(x,y,z).project(this.cam);return[(v.x*.5+.5)*W,(-v.y*.5+.5)*H]}
  stars(n){const r=rng(2),p=[];for(let i=0;i<n;i++){const a=r()*TAU,e=.12+r()*1.3;p.push(cos(a)*cos(e)*170,sin(e)*170,sin(a)*cos(e)*170)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));this.sky.add(new THREE.Points(g,new THREE.PointsMaterial({color:'#dfe6ff',size:2.2,sizeAttenuation:false,fog:false,transparent:true,opacity:.8})))}
  moon(x,y,z,c='#fff1d0',s=16){const g=glow(c,s*3.2,.5);g.position.set(x*1.1,y*1.1,z*1.1);const m=new THREE.Mesh(new THREE.CircleGeometry(s/2,40),new THREE.MeshBasicMaterial({color:c,fog:false}));m.position.set(x,y,z);m.lookAt(0,0,0);this.sky.add(g,m)}
  ground(c1,c2,{size=120,amp=.5,seed=1,flat=6,seg=70,f=null}={}){const g=new THREE.PlaneGeometry(size,size,seg,seg);g.rotateX(-PI/2);const p=g.attributes.position,r=rng(seed),A=col(c1),B=col(c2),c=[];

@@ -11,7 +11,7 @@ R={}
 J=json.load(open(sys.argv[1]))
 for j in J:
     if not os.path.exists(j['out']): continue
-    a,r=sf.read(j['out']); W=[w for q in m.transcribe(resample_poly(a,2,3).astype(np.float32),language='en',word_timestamps=True,beam_size=5,initial_prompt="Kael tells his story. The man said seventy crowns.")[0] for w in q.words]
+    a,r=sf.read(j['out']); W=[w for q in m.transcribe(resample_poly(a,2,3).astype(np.float32),language='en',word_timestamps=True,beam_size=5,initial_prompt=os.environ.get('PROMPT','Kael tells his story. The man said seventy crowns.'))[0] for w in q.words]
     T=[(i,norm(x)) for i in j['ids'] for x in X[i].split()]; HW=[(h,n) for n,w in enumerate(W) for h in norm(w.word).split()]; H=[h for h,_ in HW]
     sm=difflib.SequenceMatcher(None,[t for _,t in T],H,autojunk=False); mp={}
     for b in sm.get_matching_blocks():

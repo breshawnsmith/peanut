@@ -23,5 +23,30 @@
   "seed": 1,
   "text": "And five crowns, for each family. I counted it twice. Come here, my boy.",
   "instruct": "Black American woman in her late forties, warm, low, tired alto voice. A caring, strong mother holding back tears after a terrible day. Quiet, slow, gentle, natural."
+ },
+ "nell": {
+  "seed": 3,
+  "text": "In this town, we're not allowed to blink at the same time. It's because of the statue. Now we don't have a Mr. Cole. The men in the white coats said that's normal.",
+  "instruct": "Female, about nineteen years old, American accent. A warm, youthful, slightly raspy voice with a natural conversational tone, like telling a friend a true story that is strange but totally normal to her. Dry deadpan humour, expressive ups and downs in pitch, clear diction, unhurried, a little uneasy underneath."
+ },
+ "scp_dad": {
+  "seed": 1,
+  "text": "Blinking. You keep watching it. I've got the door. Blinking.",
+  "instruct": "American man in his late forties, a tired, kind small-town father with a warm, low, slightly rough voice. Casual and calm, matter-of-fact, clear pause between each sentence."
+ },
+ "scp_mom": {
+  "seed": 1,
+  "text": "Go ahead, honey. Eat your peas.",
+  "instruct": "American woman in her forties, cheerful small-town mother, bright warm alto voice, sing-song and completely casual."
+ },
+ "scp_priest": {
+  "seed": 1,
+  "text": "You may now kiss the bride... Blinking!",
+  "instruct": "Elderly British priest, solemn, echoing, slow and grand church voice, then suddenly he shouts one urgent cheerful word at the end."
+ },
+ "mrs_cole": {
+  "seed": 1,
+  "text": "Blinking. Don't you look away. Not again. Blinking.",
+  "instruct": "American woman in her sixties, a quiet widow with a thin, dry, slightly shaky voice. Serious and cold, clear pause between each sentence."
  }
 }

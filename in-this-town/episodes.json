@@ -489,5 +489,167 @@
     "And up north, the tracks were getting bigger."
    ]
   ]
+ },
+ "scp173": {
+  "series": "scp",
+  "scp": "SCP-173",
+  "title": "We're Not Allowed to Blink",
+  "look": "toy",
+  "accent": "#e8ff3a",
+  "card": 2.8,
+  "credit": "Based on \"SCP-173\" by Moto42, from the SCP Wiki (scpwiki.com/scp-173). CC BY-SA 3.0.",
+  "hold": {
+   "a_hook": 0.55,
+   "a_say": 0.5,
+   "a_din1": 0.25,
+   "a_din2": 0.9,
+   "a_wed": 1.0,
+   "a_photo": 1.7,
+   "a_why": 0.6,
+   "a_made": 0.5,
+   "a_move": 1.3,
+   "a_shift": 0.8,
+   "a_cole": 0.35,
+   "a_cold": 1.7,
+   "a_gone": 1.2,
+   "a_neck": 0.9,
+   "a_coats": 0.4,
+   "a_r1": 0.35,
+   "a_r2": 0.35,
+   "a_r3": 0.4,
+   "a_floor": 0.6,
+   "a_scrape": 1.3,
+   "a_norm": 0.25,
+   "a_stop": 0.6,
+   "a_last": 1.3,
+   "a_turn": 0.5,
+   "a_lock": 0.8,
+   "a_watch": 0.5,
+   "a_almost": 0.7,
+   "a_both": 0.75,
+   "a_oh": 1.0
+  },
+  "lines": [
+   [
+    "a_hook",
+    "In this town, we're not allowed to blink at the same time."
+   ],
+   [
+    "a_say",
+    "So if you have to blink, you say it out loud first."
+   ],
+   [
+    "a_din1",
+    "Blinking.",
+    "dad"
+   ],
+   [
+    "a_din2",
+    "Go ahead, honey.",
+    "mom"
+   ],
+   [
+    "a_wed",
+    "You may now kiss the bride... Blinking!",
+    "priest"
+   ],
+   [
+    "a_photo",
+    "This is my school photo."
+   ],
+   [
+    "a_why",
+    "It's because of the statue."
+   ],
+   [
+    "a_made",
+    "It's made of concrete, and metal bars, and spray paint. Nobody knows who made it."
+   ],
+   [
+    "a_move",
+    "And it only moves when nobody's looking."
+   ],
+   [
+    "a_shift",
+    "So somebody is always looking."
+   ],
+   [
+    "a_cole",
+    "One night, it was just Mr. Cole."
+   ],
+   [
+    "a_cold",
+    "And Mr. Cole had a cold."
+   ],
+   [
+    "a_gone",
+    "Now we don't have a Mr. Cole."
+   ],
+   [
+    "a_neck",
+    "It goes for the neck."
+   ],
+   [
+    "a_coats",
+    "The next day, men in white coats came. They locked it in a box. And they gave us three rules."
+   ],
+   [
+    "a_r1",
+    "Three people go in."
+   ],
+   [
+    "a_r2",
+    "Two of them watch."
+   ],
+   [
+    "a_r3",
+    "And one of them cleans."
+   ],
+   [
+    "a_floor",
+    "Because there's always something red on the floor. And nobody knows where it comes from."
+   ],
+   [
+    "a_scrape",
+    "At night, you can hear it scraping around in there."
+   ],
+   [
+    "a_norm",
+    "The men said that's normal."
+   ],
+   [
+    "a_stop",
+    "They said, worry when it stops."
+   ],
+   [
+    "a_last",
+    "Last night, it stopped."
+   ],
+   [
+    "a_turn",
+    "And today, it's our turn to clean."
+   ],
+   [
+    "a_lock",
+    "They always lock the door behind us."
+   ],
+   [
+    "a_watch",
+    "Dad watches. Mrs. Cole watches. I clean."
+   ],
+   [
+    "a_almost",
+    "And I was almost done."
+   ],
+   [
+    "a_both",
+    "Blinking.",
+    "both"
+   ],
+   [
+    "a_oh",
+    "Oh."
+   ]
+  ]
  }
 }

@@ -18,5 +18,10 @@
   "seed": 3,
   "text": "Everyone out! Now! Most people can think two thoughts at once. You can think thirty-two. Today? None.",
   "instruct": "Woman in her thirties, elegant British accent, crisp clear alto voice, cool and commanding noblewoman. First she shouts an urgent order, then speaks calmly, fascinated, with dry deadpan humour. Clear pauses between each sentence."
+ },
+ "amara": {
+  "seed": 1,
+  "text": "And five crowns, for each family. I counted it twice. Come here, my boy.",
+  "instruct": "Black American woman in her late forties, warm, low, tired alto voice. A caring, strong mother holding back tears after a terrible day. Quiet, slow, gentle, natural."
  }
 }

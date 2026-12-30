@@ -54,8 +54,41 @@ def wind():
     d=3.2; t=t_(d); return norm(filt(noise(d),250,900)*(.6+.4*np.sin(2*np.pi*.6*t+1))*np.sin(np.pi*t/d))
 def heart():
     t=t_(.6); a=sweep(t,75,42,.05)*env(t,.004,.07); b=np.zeros_like(a); k=int(.19*R); b[k:]=a[:-k]*.7; return norm(a+b)
-FX={k:v for k,v in globals().items() if callable(v) and k in 'boom thud crack whoosh zap beam chime pop tick growl roar howl steps riser wind heart'.split()}
-G=dict(boom=.62,thud=.42,crack=.36,whoosh=.3,zap=.4,beam=.3,chime=.2,pop=.13,tick=.14,growl=.42,roar=.62,howl=.26,steps=.34,riser=.2,wind=.24,heart=.6)
+def ticks(d,ts,f):
+    x=np.zeros(int(d*R)+R)
+    for a in ts: s=f(); i=int(max(0,a)*R); x[i:i+len(s)]+=s*rnd.uniform(.6,1)
+    return norm(x)
+def coin():
+    t=t_(.6); return norm(sum(np.sin(2*np.pi*f*t)*np.exp(-t/d) for f,d in((3150,.09),(4720,.06),(6890,.04),(2210,.05)))+np.roll(np.sin(2*np.pi*3560*t)*np.exp(-t/.07),int(.045*R))*(t>.045)*.7)
+def bell():
+    t=t_(3); return norm(sum(np.sin(2*np.pi*196*k*t)*np.exp(-t/d)*a for k,d,a in((1,1.3,1),(2.0,.9,.6),(2.4,.7,.5),(3,.5,.4),(4.2,.3,.3))))
+def drag():
+    d=2.4; t=t_(d); return norm(filt(noise(d),70,520)*(.55+.45*np.sin(2*np.pi*1.5*t))*np.minimum(1,t/.2)*np.minimum(1,(d-t)/.5))
+def buzz():
+    d=1.9; t=t_(d); f=205+22*np.sin(2*np.pi*3.1*t)+14*np.sin(2*np.pi*7.3*t); s=2*((np.cumsum(f)/R)%1)-1; return norm(filt(s,180,2600)*(.4+.6*np.sin(2*np.pi*.8*t)**2)*np.sin(np.pi*t/d)**.5)
+def squelch():
+    t=t_(.5); return norm(filt(noise(.5),120,1300)*np.abs(np.sin(2*np.pi*13*t))**2*env(t,.02,.13)+.6*sweep(t,260,90,.1)*env(t,.01,.1))
+def creak():
+    d=.9; t=t_(d); g=((np.cumsum(26+22*np.sin(np.pi*t/d))/R)%1<.12)*1.; return norm(filt(g,300,2400)*np.sin(np.pi*t/d))
+def hooves(): return ticks(3,[i*.42+o+rnd.uniform(-.01,.01) for i in range(6) for o in(0,.1,.21,.31)],lambda:norm(filt(noise(.09),350,1900)*np.exp(-t_(.09)/.014)+.6*sweep(t_(.09),170,80,.02)*np.exp(-t_(.09)/.02)))
+def step1():
+    t=t_(.25); return norm(filt(noise(.25),70,1100)*env(t,.004,.035))
+def horn():
+    d=2; t=t_(d); return norm(filt(sum(2*((f*t+.003*np.sin(2*np.pi*5*t))%1)-1 for f in(146.8,220,293.7)),80,1300)*np.minimum(1,t/.12)*np.minimum(1,(d-t)/.7))
+def fizz():
+    t=t_(.8); return norm(filt(noise(.8),2200,8000)*env(t,.01,.16)+.5*sweep(t,620,140,.2)*env(t,.01,.2))
+def sizzle():
+    d=1.3; t=t_(d); return norm((filt(noise(d),900,6500)*(.5+.5*np.repeat(rnd.random(int(d*60)+2),R//60)[:len(t)])+filt(noise(d),80,420))*env(t,.03,.42))
+def slam(): return norm(np.pad(thud(),(0,int(.6*R)))+.7*crack()[:len(thud())+int(.6*R)]*np.exp(-t_(1.1)[:len(thud())+int(.6*R)]/.06))
+def shing():
+    t=t_(1.2); return norm(sum(np.sin(2*np.pi*f*t)*np.exp(-t/.28) for f in(2637,3951,5274,7040))+.3*filt(noise(1.2),6000)*env(t,.01,.08))
+def cheer():
+    d=2.5; t=t_(d); x=np.zeros_like(t)
+    for _ in range(26):
+        f=rnd.uniform(170,430)*(1+.18*np.sin(np.pi*np.minimum(1,t/rnd.uniform(.5,1.6))))*(1+.012*np.sin(2*np.pi*rnd.uniform(4,7)*t)); s=2*((np.cumsum(f)/R)%1)-1; F1=rnd.uniform(600,1000); x+=(filt(s,F1*.75,F1*1.3)+.5*filt(s,1100,1900))*np.minimum(1,np.maximum(0,t-rnd.uniform(0,.35))/.12)
+    x=norm(x)+.18*norm(filt(noise(d),700,3500)); c=ticks(1.5,rnd.uniform(.2,2.2,70),lambda:filt(noise(.05),900,4500)*np.exp(-t_(.05)/.007))[:len(t)]; return norm((x+.5*c)*np.minimum(1,(d-t)/.9))
+FX={k:v for k,v in globals().items() if callable(v) and k in 'boom thud crack whoosh zap beam chime pop tick growl roar howl steps riser wind heart coin bell drag buzz squelch creak hooves step1 horn fizz sizzle slam shing cheer'.split()}
+G=dict(boom=.62,thud=.42,crack=.36,whoosh=.3,zap=.4,beam=.3,chime=.2,pop=.13,tick=.14,growl=.42,roar=.62,howl=.26,steps=.34,riser=.2,wind=.24,heart=.6,coin=.17,bell=.3,drag=.3,buzz=.12,squelch=.3,creak=.2,hooves=.3,step1=.3,horn=.2,fizz=.22,sizzle=.26,slam=.5,shing=.12,cheer=.26)
 def put(b,x,t,g=1,p=0):
     i=int(t*R)
     if i<0: x=x[-i:]; i=0
@@ -76,7 +109,7 @@ def pluck(n):
     t=t_(1.4); f=hz(n); return (np.sin(2*np.pi*f*t)+.4*np.sin(4*np.pi*f*t)*np.exp(-t/.2)+.12*np.sin(6*np.pi*f*t)*np.exp(-t/.09))*np.exp(-t/.42)*np.minimum(1,t/.004)
 def taiko(g=1):
     t=t_(.9); return np.tanh(1.8*sweep(t,130,58,.05)*env(t,.002,.2)+.3*filt(noise(.9),None,1400)*env(t,.001,.03))*g
-SC={'ep15':dict(fight=[('wolves',None),('wolfkill',None),('titan','r'),('pillars',None),('sky',None),('gap','r'),('eyes','r')],quiet=['still','measure'])}.get(ep,dict(fight=[],quiet=[]))
+SC={'ep01':dict(fight=[('carriage',None),('bow',None),('eight','r')],quiet=['cost','wage','ember']),'ep15':dict(fight=[('wolves',None),('wolfkill',None),('titan','r'),('pillars',None),('sky',None),('gap','r'),('eyes','r')],quiet=['still','measure'])}.get(ep,dict(fight=[],quiet=[]))
 bar=bt*4; k=0; t=0
 while t<T['dur']:
     L,Q=pad(CH[k%4],bar+.9); i=int(t*R)

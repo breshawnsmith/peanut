@@ -1,44 +1,16 @@
 {
  "ep01": {
   "chapter": 1,
-  "title": "Before the Sun Goes Down",
+  "title": "The Awakening of Cataclysm",
   "look": "toy",
   "lines": [
    [
-    "rule",
-    "In this town, you have to sell the monster before the sun goes down."
+    "hook",
+    "In this town, a dead monster is worth more than a dead man."
    ],
    [
-    "matter",
-    "No matter what."
-   ],
-   [
-    "hug",
-    "One guy tried to keep his."
-   ],
-   [
-    "house",
-    "So we had to move his whole house."
-   ],
-   [
-    "bed",
-    "Another guy hid one in his bed."
-   ],
-   [
-    "wife",
-    "His wife did not like that."
-   ],
-   [
-    "im",
-    "I'm Kael."
-   ],
-   [
-    "dad",
-    "And my dad kills the monsters."
-   ],
-   [
-    "same",
-    "And every time, the same man shows up with the same smile."
+    "cost",
+    "This one cost us six."
    ],
    [
     "seventy",
@@ -56,56 +28,77 @@
     "halden"
    ],
    [
-    "cant",
-    "But we can't keep it."
+    "rot",
+    "But it was already starting to rot. And we can't stop the rot."
    ],
    [
     "yes",
-    "So my dad always says yes."
+    "So my dad said yes."
    ],
    [
-    "big",
-    "This time, it was a really big one."
+    "prep",
+    "Getting ready cost twenty-eight. Fixing the armor, fifteen."
    ],
    [
-    "six",
-    "And six men didn't come home."
+    "each",
+    "And five crowns, for each family.",
+    "amara"
    ],
    [
-    "mom",
-    "My mom splits the money."
+    "loss",
+    "So we lost six men. And three crowns."
    ],
    [
-    "five",
-    "Five crowns for every family."
+    "knight",
+    "My dad's an Aura Knight. He fights monsters with his own body."
    ],
    [
-    "twice",
-    "She counted it twice."
+    "aura",
+    "There are thirty-six million people like him. Soldiers. Knights. Commanders."
    ],
    [
-    "count",
-    "It was still five."
+    "first",
+    "They're strong. They're brave. And they die first."
    ],
    [
-    "carriage",
-    "Then a carriage came, and everybody bowed."
+    "magi",
+    "Then there are the Magi."
    ],
    [
-    "never",
-    "Even my dad. And my dad never bows."
+    "count12",
+    "Almost five billion people in the world. Only twelve thousand Magi."
    ],
    [
-    "magic",
-    "Only twelve thousand people in the whole world can use magic."
+    "spear",
+    "My dad needs a spear. A Magus just needs a thought."
    ],
    [
-    "lady",
-    "And this lady was one of them."
+    "noble",
+    "That's what a noble is here. It's not money. It's magic."
+   ],
+   [
+    "ladder",
+    "The stronger you are, the higher you stand. Baron. Count. Duke. Emperor."
+   ],
+   [
+    "years",
+    "My dad might live a hundred and twenty years. A Mage Emperor gets fifty thousand."
+   ],
+   [
+    "arrive",
+    "And that day, one of them came to our town."
+   ],
+   [
+    "bowed",
+    "Everybody bowed. Even my dad. With six men still lying behind him."
+   ],
+   [
+    "voss",
+    "Baroness Elara Voss. She came to test us."
    ],
    [
     "line",
-    "So forty-three of us lined up to touch her crystal."
+    "Forty-three of us. One crystal."
    ],
    [
     "fail",
@@ -117,7 +110,7 @@
    ],
    [
     "eight",
-    "It turned red. Then gold. Then purple. Then the rocks started floating. Then the floor started shaking. And then it got as bright as the sun."
+    "Fire. Light. Lightning. Stone. Magma. Wind. The ground started shaking. And then everything went white."
    ],
    [
     "out",
@@ -125,47 +118,84 @@
     "elara"
    ],
    [
+    "hours",
+    "She locked the doors, and tested me for three hours."
+   ],
+   [
+    "hear",
+    "Then she stopped talking. And I could still hear her."
+   ],
+   [
+    "comm",
+    "Do not be afraid. This is Arcane Communion.",
+    "elara",
+    "comm"
+   ],
+   [
+    "mind",
+    "It's how Magi talk. Mind to mind. Words. Maps. Even feelings."
+   ],
+   [
+    "letin",
+    "But it's not mind reading. You have to let them in."
+   ],
+   [
+    "nine",
+    "There are nine speeds. The slowest is five times faster than thinking. The fastest is fifty thousand."
+   ],
+   [
+    "law",
+    "So the strong one has to slow down for the weak one. That's the law."
+   ],
+   [
+    "threat",
+    "If they don't, it's an insult. Or a threat."
+   ],
+   [
     "streams",
-    "Most people can think two thoughts at once. You can think thirty-two.",
-    "elara"
+    "A new Magus has two streams of thought. You have thirty-two.",
+    "elara",
+    "comm"
    ],
    [
-    "howmany",
-    "How many can I control?",
-    "kael"
+    "duke",
+    "Thirty-two. That's an Archmage. That's a Duke."
    ],
    [
-    "none",
-    "Today? None.",
-    "elara"
+    "body",
+    "Twelve times the mana. Six times the recovery. Sixteen times the mind."
    ],
    [
-    "flame",
-    "So I tried to make one tiny flame."
+    "name",
+    "One day, they'll give my body a name. Primordial Sovereign Constitution."
+   ],
+   [
+    "singular",
+    "And next to it, one word. Singular. It means I'm the only one."
+   ],
+   [
+    "bleed",
+    "But I can still bleed. And I can't control any of it."
+   ],
+   [
+    "ember",
+    "All that power. And this is what I made."
+   ],
+   [
+    "wind",
+    "Then the wind got loose."
    ],
    [
     "plate",
-    "She gave me a gold plate with my name on it."
+    "She gave me a gold plate. Lesser Noble. Initial Apprentice."
    ],
    [
-    "noble",
-    "That means I'm a noble now."
+    "bottom",
+    "There are nine realms of magic. I'm at the very bottom."
    ],
    [
-    "cried",
-    "My mom cried."
-   ],
-   [
-    "dust",
-    "My dad said it was just dust."
-   ],
-   [
-    "boar",
-    "But I kept thinking about that boar."
-   ],
-   [
-    "ask",
-    "So I asked the man one question."
+    "cheer",
+    "My family cheered. Six other houses stayed dark."
    ],
    [
     "sell",
@@ -173,8 +203,8 @@
     "kael"
    ],
    [
-    "two",
-    "Two hundred. Maybe more.",
+    "two40",
+    "One eighty. Maybe two forty.",
     "halden"
    ],
    [
@@ -188,44 +218,43 @@
     "halden"
    ],
    [
-    "got",
-    "And that's when I got it."
+    "evil",
+    "He wasn't evil. He just owned the one thing we didn't."
    ],
    [
-    "fair",
-    "He never had to be fair."
+    "vow",
+    "So I'm going to climb. All nine realms. Until nobody can put a price on my dad."
    ],
    [
-    "sundown",
-    "He just had to wait for the sun to go down."
+    "night",
+    "That night, her voice came back."
    ],
    [
-    "leave",
-    "In seven days, I leave for a city where even the walls are magic."
+    "wake",
+    "In seven days, the Academy will wake all thirty-two.",
+    "elara",
+    "comm"
    ],
    [
-    "oneday",
-    "But one day, that man is going to come back with the same smile."
+    "what",
+    "What if I can't control them?",
+    "kael",
+    "comm"
    ],
    [
-    "again",
-    "Seventy crowns!",
-    "halden"
+    "silent",
+    "She didn't answer."
    ],
    [
-    "sunset",
-    "And the sun is going to go down."
+    "cut",
+    "She just closed the connection."
    ],
    [
-    "say",
-    "And my dad is going to say,"
-   ],
-   [
-    "no",
-    "No thanks. We'll keep it.",
-    "darius"
+    "hand",
+    "Then I looked down. And my hand was already burning."
    ]
-  ]
+  ],
+  "cut": 0.55
  },
  "ep15": {
   "chapter": 15,

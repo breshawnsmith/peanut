@@ -129,8 +129,8 @@ def strings(ns,d,hi=1500):
     e=np.minimum(1,t/.45)*np.minimum(1,(d-t)/.6); return [filt(x,120,hi)*e for x in(L,Q)]
 shk=lambda:filt(noise(.07),5200)*np.exp(-t_(.07)/.018)
 CD=dict(C=(36,[60,64,67,72]),G=(43,[59,62,67,71]),Am=(45,[57,60,64,69]),F=(41,[57,60,65,69]),Dm=(38,[57,62,65,69]),E=(40,[56,59,64,68]),Em=(40,[59,64,67,71]))
-MOOD=[('rule','play'),('big','stop'),('six','sad'),('carriage','wonder'),('turn','hush'),('eight','epic'),('out','stop'),('streams','wonder'),('none','stop'),('flame','play'),('cried','warm'),('boar','tense'),('got','hush'),('leave','wonder'),('oneday','hush'),('sunset','sad'),('no','warm')]
-PR=dict(play=(116,'C G Am F C G F G'),sad=(66,'Am F C G'),wonder=(92,'F G Am C'),hush=(60,'Am F'),epic=(132,'Am F C G'),warm=(74,'F G C Am F G C C'),tense=(88,'Am Am Dm E'),stop=(60,'C'))
+MOOD=[(a,m) for m,l in dict(dread='hook arrive threat night hand',sad='prep singular cheer evil',march='knight ladder duke',hush='first years line hours bottom',arc='magi hear streams plate',epic='eight vow',stop='out bleed silent',tense='wind sell').items() for a in l.split()]; MOOD.sort(key=lambda x:st.get(x[0],(1e9,))[0])
+PR=dict(play=(116,'C G Am F C G F G'),sad=(66,'Am F C G'),wonder=(92,'F G Am C'),hush=(60,'Am F'),epic=(132,'Am F C G'),warm=(74,'F G C Am F G C C'),tense=(88,'Am Am Dm E'),stop=(60,'C'),dread=(56,'Am Dm Am E'),march=(92,'Am F Dm E'),arc=(80,'Am F Dm E'))
 TUNE=[(0,76),(1.5,79),(2,76),(3,74),(4,71),(5.5,74),(6,67),(8,72),(9.5,76),(10,72),(11,69),(12,65),(13,69),(14,72),(15,74)]
 def put2(x,t,g):
     i=int(t*R)
@@ -152,9 +152,17 @@ if T.get('look')=='toy':
             elif m in('sad','warm'):
                 for j,q in enumerate((0,2,1,3,2,3,1,2)): put(mus,piano(ns[q]+(12 if m=='warm' and j%4==3 else 0),2.4),t+j*b/2,.06*(1.25 if j==0 else .85),.2*(-1)**j)
                 put(mus,piano(ba+12,3),t,.08); put2(strings([ba+12,ns[1],ns[2]],last+.6),t,.0085 if m=='sad' else .012)
-            elif m=='wonder':
+            elif m in('wonder','arc'):
                 for j,q in enumerate((0,1,2,3,2,1,3,2)): put(mus,bell_(ns[q]+12),t+j*b/2,.03,.45*(-1)**j)
                 put(mus,bass(ba,1.4),t,.12); put2(strings([ba+12]+ns[:3],last+.6,1100),t,.011)
+            elif m=='dread': # low strings, a slow heartbeat, one cold piano note
+                put2(strings([ba-12 if ba>43 else ba,ba,ba+7],last+.7,520),t,.017); put2(strings([ns[2]+12],last+.7,1500),t,.0045)
+                for o,q in((0,1),(.38,.7),(2,.9),(2.38,.6)): put(mus,taiko(),t+o*b,.11*q)
+                put(mus,piano(ns[(k*3+1)%4]+12,3),t+1*b,.045,.3); put(mus,piano(ns[(k*3+2)%4]+(13 if k%4==3 else 12),3),t+2.5*b,.03,-.3)
+            elif m=='march':
+                for j in range(8): put2(strings([ba,ba+12,ns[0]] if j%4 else [ba,ba+12]+ns[:3],.32*b+.62,1000),t+j*b/2,.013*(1.5 if j%4==0 else .8))
+                for o,q in((0,1.2),(1,.6),(1.5,.7),(2,1),(3,.7),(3.5,.8)): put(mus,taiko(),t+o*b,.17*q)
+                put2(strings([ns[1]+12,ns[2]+12],last+.4,1300),t,.008)
             elif m=='hush': put2(strings([ba,ba+12,ns[1]],last+.6,700),t,.013)
             elif m=='tense':
                 for j in range(8):
@@ -165,9 +173,10 @@ if T.get('look')=='toy':
                 for j in range(8): put(mus,bell_(ns[j%4]+12),t+j*b/2,.02+.02*u,.4*(-1)**j)
                 for j in((0,1.5,2,3) if u<.5 else(0,.5,1,1.5,2,2.5,3,3.5)): put(mus,taiko(),t+j*b,.16+.16*u)
             k+=1
-        i,j=int(a0*R),int(end*R); f=min(int(.12*R),(j-i)//3); tail=int(.35*R); w=np.ones(N); w[j:]=0; w[max(0,j-f):j]=np.linspace(1,.6,j-max(0,j-f)); e=w[j:j+tail]; e[:]=np.linspace(.6,0,tail)[:len(e)]; mus=M+mus*w[:,None]*dict(play=1.5,sad=2.9,wonder=2.1,hush=2.6,tense=3.6,warm=2.6,epic=1.15,stop=1)[m]
+        i,j=int(a0*R),int(end*R); f=min(int(.12*R),(j-i)//3); tail=int(.35*R); w=np.ones(N); w[j:]=0; w[max(0,j-f):j]=np.linspace(1,.6,j-max(0,j-f)); e=w[j:j+tail]; e[:]=np.linspace(.6,0,tail)[:len(e)]; mus=M+mus*w[:,None]*dict(play=1.5,sad=2.9,wonder=2.1,hush=2.6,tense=3.6,warm=2.6,epic=1.15,stop=1,dread=2.0,march=1.5,arc=2.2)[m]
     # last chord rings out under the fade
-    for q,n in enumerate((48,60,64,67,72,76)): put(mus,piano(n,4),max(0,T['dur']-3.0)+q*.045,.07)
+    if not T.get('cut'):
+     for q,n in enumerate((48,60,64,67,72,76)): put(mus,piano(n,4),max(0,T['dur']-3.0)+q*.045,.07)
     SC=dict(fight=[],quiet=[])
 else:
     SC={'ep15':dict(fight=[('wolves',None),('wolfkill',None),('titan','r'),('pillars',None),('sky',None),('gap','r'),('eyes','r')],quiet=['still','measure'])}.get(ep,dict(fight=[],quiet=[]))
@@ -195,10 +204,18 @@ wet=lambda x,g:x+g*np.stack([fftconvolve(x[:,c],ir[:,c])[:N] for c in(0,1)],1)
 fx=wet(fx,.22); mus=wet(mus,.3)
 v=np.zeros(N)
 for i,t in T['vo']:
-    a,sr=sf.read(f'{vo}/{ep}/{i}.wav'); a=resample_poly(a,2,1); a=filt(a,75); n=int(t*R); a=a[:N-n]; v[n:n+len(a)]+=a
+    a,sr=sf.read(f'{vo}/{ep}/{i}.wav'); a=resample_poly(a,2,1); a=filt(a,75); n=int(t*R); 
+    if i in T.get('comm',[]): # mind to mind: the same voice, doubled and set in a wide space
+        L_=len(a)+int(1.1*R); w_=np.zeros(L_); w_[:len(a)]=a*.8
+        for det,dl,g_ in((994,.017,.5),(1007,.031,.5),(500,.045,.16)):
+            c=resample_poly(a,1000,det)[:L_-int(dl*R)] if det!=500 else resample_poly(a,1000,1994)[:L_-int(dl*R)]; w_[int(dl*R):int(dl*R)+len(c)]+=c*g_
+        h=filt(a,250,5000); e_=fftconvolve(h,ir[:int(1.05*R),0])[:L_]; w_[:len(e_)]+=e_*.38*np.sqrt((h**2).mean())/(np.sqrt((e_**2).mean())+1e-9); a=w_
+    a=a[:N-n]; v[n:n+len(a)]+=a
 v=v/np.sqrt((v[np.abs(v)>.01]**2).mean())*.15; v=np.tanh(v*1.25)/1.25
 e=np.sqrt(np.maximum(0,filt(v**2,None,5,1))); duck=1/(1+13*e)
 m=np.stack([v,v],1)*1.05+fx*duck[:,None]*.8+mus*duck[:,None]*1.25
-f=int(.5*R); m[-f:]*=np.linspace(1,0,f)[:,None]; m=np.tanh(m*.95)
+if T.get('cut'): # smash to black: everything stops at once, one low hit rings on
+    c=int((T['dur']-T['cut'])*R); m[c:]*=np.exp(-np.arange(N-c)/R/.012)[:,None]; q=boom()[:N-c]*.55; m[c:c+len(q)]+=q[:,None]
+f=int((.12 if T.get('cut') else .5)*R); m[-f:]*=np.linspace(1,0,f)[:,None]; m=np.tanh(m*.95)
 sf.write(outf,m*.97/np.abs(m).max(),R)
 rms=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1); print('voice',rms(v),'fx',rms(fx*duck[:,None]*.8),'music',rms(mus*duck[:,None]*1.25),'dur',N/R)

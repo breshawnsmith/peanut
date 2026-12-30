@@ -8,11 +8,12 @@ EP=json.load(open(P+'/episodes.json'))
 ACC={'ep01':'#ffb52e','ep15':'#ffc23d','ep16':'#ff6b4a','ep17':'#5fe0ff'}
 # extra seconds of picture after a line, where the image needs room to land
 HOLD={'dark':.35,'kael':.25,'wolfkill':.3,'shake':.7,'titan':1.3,'pillars':.5,'still':.35,'sky':1.5,'over':.5,'measure':.3,'eyes':.6,'wait':.5,'charge':.8,'three':1.7,'wallfall':.6,'ironmaw':.8,'memory':.3,'fly':.7,'combo':.7,'mourn':.6,'thought':.2,'hiding':1.2,'deeper':.5,'rule':.3,'volcano':.3,'joints':.2,'onetwo':.5,'burrower':.4,'lil':.8,'sword':.7,'standing':.3,'notebook':.4,'wear':.8,'north':1.0}
-OOV={'ironback':'AY ER N B AE K','darius':'D ER AY AH S','magi':'M EY JH AY','kael':'K EY L','draven':'D R EY V AH N','stonecrest':'S T OW N K R EH S T','titan':'T AY T AH N','halric':'HH AE L R IH K','venn':'V EH N','elara':'IH L AA R AH','greyfangs':'G R EY F AE NG Z','emberfangs':'EH M B ER F AE NG Z','ironmaws':'AY ER N M AO Z','ironmaw':'AY ER N M AO','armour':'AA R M ER','gemscale':'JH EH M S K EY L','burrower':'B ER OW ER','regalia':'R AH G EY L Y AH','primordial':'P R AY M AO R D IY AH L','baroness':'B EH R AH N AH S'}
+OOV={'ironback':'AY ER N B AE K','darius':'D ER AY AH S','magi':'M EY JH AY','kael':'K EY L','draven':'D R EY V AH N','stonecrest':'S T OW N K R EH S T','titan':'T AY T AH N','halric':'HH AE L R IH K','venn':'V EH N','elara':'IH L AA R AH','greyfangs':'G R EY F AE NG Z','emberfangs':'EH M B ER F AE NG Z','ironmaws':'AY ER N M AO Z','ironmaw':'AY ER N M AO','armour':'AA R M ER','gemscale':'JH EH M S K EY L','burrower':'B ER OW ER','regalia':'R AH G EY L Y AH','primordial':'P R AY M AO R D IY AH L','baroness':'B EH R AH N AH S','voss':'V AO S','archmage':'AA R CH M EY JH','mage':'M EY JH','magus':'M EY G AH S','aura':'AO R AH'}
 CC={'kael':'#ffe14d','darius':'#ff9d7a','halden':'#e2a6ff','elara':'#a8f0dc','amara':'#ffb0dc'}
+CM={'elara':'#ffd35c','kael':'#ffeeb8'} # mind to mind
 GAP={'ep01':.22}
 # ep01: beats where the picture has to land before anyone speaks again
-H1={'matter':0.24,'hug':0.07,'house':0.48,'bed':0.1,'wife':0.61,'im':0.17,'dad':0.24,'same':0.14,'seventy':0.07,'worth':0.17,'keep':0.31,'cant':0.14,'yes':0.48,'big':0.41,'six':1.0,'five':0.14,'count':1.0,'carriage':0.2,'never':0.41,'magic':0.14,'lady':0.34,'line':0.1,'fail':0.34,'turn':0.34,'eight':0.9,'out':0.54,'streams':0.48,'howmany':0.17,'none':0.61,'flame':1.8,'plate':0.2,'noble':0.34,'cried':0.27,'dust':0.61,'boar':0.27,'ask':0.14,'sell':0.14,'two':0.24,'gave':0.27,'cold':0.54,'got':0.27,'fair':0.2,'sundown':0.75,'leave':0.41,'oneday':0.2,'again':0.2,'sunset':0.54,'say':0.34,'no':3.4}
+H1={'hook':.5,'cost':.5,'seventy':.05,'worth':.12,'keep':.25,'rot':.2,'yes':.55,'prep':.25,'each':.2,'loss':.9,'knight':.25,'aura':.35,'first':1.0,'magi':.6,'count12':.35,'spear':.9,'noble':.6,'ladder':.7,'years':.8,'arrive':.2,'bowed':.7,'voss':.25,'line':.15,'fail':.3,'turn':.5,'eight':.9,'out':.4,'hours':.3,'hear':.6,'comm':.35,'mind':.4,'letin':.5,'nine':.6,'law':.45,'threat':.7,'streams':.8,'duke':.5,'body':.5,'name':.8,'singular':.7,'bleed':.4,'ember':.5,'wind':.9,'plate':.3,'bottom':.6,'cheer':.8,'sell':.12,'two40':.25,'gave':.35,'cold':.6,'evil':.35,'vow':.9,'night':.4,'wake':.8,'what':.6,'silent':.9,'cut':.8,'hand':2.0}
 import os,threading
 LK=threading.Lock(); WH=None
 if os.environ.get('WHISPER'):
@@ -46,7 +47,7 @@ for n,(e,v) in enumerate(EP.items()):
         o,d=R[f'{e}/{i}']; vo.append([i,round(t,3)]); cur=[]
         def flush():
             global_=[{'w':re.sub(r'[.,?!]+$','',x) if not x.endswith('?') else x,'a':round(a+t,3),'b':round(b+t,3)} for x,a,b in cur]
-            if global_: chunks.append({'t0':global_[0]['a']-.05,'words':global_,**({'c':CC[sp[0]],'sp':sp[0]} if sp else {})})
+            if global_: chunks.append({'t0':global_[0]['a']-.05,'words':global_,**({'c':(CC if len(sp)<2 else CM)[sp[0]],'sp':sp[0],**({'m':1} if len(sp)>1 else {})} if sp else {})})
             cur.clear()
         for x in o:
             if cur and (len(cur)>=(1 if e=='ep01' else 4) or sum(len(c[0])+1 for c in cur)+len(x[0])>17): flush()
@@ -58,5 +59,5 @@ for n,(e,v) in enumerate(EP.items()):
     for a,b in zip(chunks,chunks[1:]+[None]): a['t1']=min(b['t0'] if b else 1e9,a['words'][-1]['b']+.45)
     s0=shots[-1]['start']+shots[-1]['dur']; end=0 if v.get('look') else 3.0
     if end: shots.append({'id':'road','start':round(s0,3),'dur':end})
-    T[e]={'index':0 if e=='ep01' else n-1,'chapter':v['chapter'],'title':v['title'],'nodes':v.get('nodes'),'accent':ACC[e],'look':v.get('look'),'dur':round(s0+end,3),'shots':shots,'chunks':chunks,'vo':vo}; print(e,T[e]['dur'],'s',len(chunks),'captions')
+    T[e]={'index':0 if e=='ep01' else n-1,'chapter':v['chapter'],'title':v['title'],'nodes':v.get('nodes'),'accent':ACC[e],'look':v.get('look'),'dur':round(s0+end,3),'shots':shots,'chunks':chunks,'vo':vo,'cut':v.get('cut'),'comm':[l[0] for l in v['lines'] if len(l)>3]}; print(e,T[e]['dur'],'s',len(chunks),'captions')
 json.dump(T,open(P+'/timeline.json','w'),indent=0)

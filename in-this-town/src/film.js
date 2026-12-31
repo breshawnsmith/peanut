@@ -27,10 +27,14 @@ export function film(R,FW,FH){const W=Math.round(FW*RS),H=Math.round(FH*RS);
   if(mu>0.){float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b)),q=mx-mn,y=dot(c,vec3(.299,.587,.114)),hu=q<.001?0.:(mx==c.r?(c.g-c.b)/q:mx==c.g?2.+(c.b-c.r)/q:4.+(c.r-c.g)/q),kp=smoothstep(.86,1.04,hu)*smoothstep(1.95,1.55,hu)*smoothstep(.30,.62,q/max(mx,.001))*smoothstep(.06,.2,mx);c=mix(vec3(y),c,mix(1.-mu,1.12,kp));c*=mix(vec3(1.),mix(vec3(.93,.985,1.04),vec3(1.02,1.,.95),y),mu);}
   if(gr>0.)c+=(H(gl_FragCoord.xy*.71+sd)+H(gl_FragCoord.yx*.53+sd*1.7)-1.)*gr*(1.-.5*c.g);gl_FragColor=vec4(c,1.);}`});
  const qa=new THREE.Mesh(geo,add),qf=new THREE.Mesh(geo,fin),sa=new THREE.Scene(),sf=new THREE.Scene();qa.frustumCulled=qf.frustumCulled=false;sa.add(qa);sf.add(qf);R.autoClear=false;
+ // depth first, so that nothing is shaded and then covered up again
+ const dm=new THREE.MeshBasicMaterial({colorWrite:false});
+ const depths=S=>{S.scene.traverse(m=>{const q=m.material;if(m.isLight||(m.isMesh&&!m.isSprite&&!Array.isArray(q)&&!q.transparent&&q.depthWrite&&q.depthTest&&!q.alphaTest&&!q.polygonOffset&&q.side===THREE.FrontSide&&!q.displacementMap))m.layers.enable(2);else m.layers.disable(2)});
+  const bg=S.scene.background,fg=S.scene.fog;S.scene.background=null;S.scene.overrideMaterial=dm;R.shadowMap.autoUpdate=false;S.cam.layers.set(2);R.render(S.scene,S.cam);S.cam.layers.set(0);R.shadowMap.autoUpdate=true;S.scene.overrideMaterial=null;S.scene.background=bg};
  return(o,t,d,{N=N0,shutter=.5/30,ao=1,exp=1,sat=1.1,con=.22,tint=null,mute=0,grain=0,ink=0,far=0}={})=>{R.toneMapping=THREE.NoToneMapping;LOOK.ft=t;R.setRenderTarget(ac);R.setClearColor(0,0);R.clear();
   for(let i=0;i<N;i++){const lt=Math.max(0,t+((i+.5)/N-.5)*shutter);o.up(lt,d);const S=o.S;S.up(lt);S.applyShake(t);const jx=hal(i+1,2)-.5,jy=hal(i+1,3)-.5;S.cam.setViewOffset(W,H,jx,jy,W,H);
    add.uniforms.j.value.set(-jx/W,jy/H);const L=S.sun,a=6.2832*(i+.5)/N*2.4,r=.62*Math.sqrt((i+.5)/N),q=L.position.clone();L.position.x+=cos(a)*r;L.position.y+=sin(a)*r;
-   R.setRenderTarget(rt);R.setClearColor(0,1);R.clear();R.render(S.scene,S.cam);L.position.copy(q);
+   R.setRenderTarget(rt);R.setClearColor(0,1);R.clear();if(LOOK.lite&&!window.NOPRE)depths(S);R.render(S.scene,S.cam);L.position.copy(q);
    add.uniforms.w.value=1/N;add.uniforms.s.value=i;add.uniforms.ao.value=ao;add.uniforms.ik.value=ink;add.uniforms.pr.value.copy(S.cam.projectionMatrix);add.uniforms.pi.value.copy(S.cam.projectionMatrixInverse);R.setRenderTarget(ac);R.render(sa,cam);S.cam.clearViewOffset()}
   R.setRenderTarget(null);fin.uniforms.e.value=exp;fin.uniforms.sa.value=sat;fin.uniforms.co.value=con;fin.uniforms.mu.value=mute;fin.uniforms.gr.value=grain;fin.uniforms.fb.value=far;fin.uniforms.sd.value=(Math.round(t*30)%97)*1.37;fin.uniforms.nf.value.set(o.S.cam.near,o.S.cam.far);tint?fin.uniforms.tn.value.set(tint):fin.uniforms.tn.value.setRGB(1,1,1);R.setClearColor(0,1);R.clear();R.render(sf,cam)}}
 const {cos,sin}=Math;

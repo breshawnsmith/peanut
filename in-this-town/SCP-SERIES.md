@@ -13,7 +13,7 @@ Every episode is one SCP, one town and one strange rule, and stands on its own.
 4. The narrator finds out something worse, taken from the real article.
 5. A last line that twists the first one, then a cut to black with the SCP number. It may be a cliffhanger that leaves a way out.
 
-**Look and sound.** The same toy-style characters, dark lighting, expressive voices and one-word captions. Funny music for the jokes, dread or silence for the rest.
+**Look and sound.** The same toy-style characters, made to belong in a bad place: grey worn skin, dark circles, bloodshot eyes, real knit and quilted cloth. Detailed, lived-in autumn towns and rooms, faded film colour, and one colour that is allowed to glow (for SCP-173, its yellow-green paint). Expressive voices and one-word captions. **No happy music, ever:** only low drones, bowed metal, a slow pulse, and silence. The jokes come from the words, played straight.
 
 **Movement.** Nobody shares a walk or a way of standing: each character gets their own recorded human movement (`idle`, `gait`), `tempo` and `weight`. The creature moves the same way, but only by the rules of its article.
 

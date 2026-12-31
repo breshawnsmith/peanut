@@ -6,7 +6,7 @@ const R=new THREE.WebGLRenderer({antialias:q.get('aa')!=='0',preserveDrawingBuff
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
 const [b1,x1]=mk(W/5,H/5),[b2,x2]=mk(W/24,H/24);
 const T=await(await fetch('/timeline.json')).json();await document.fonts.load('80px Cap');await document.fonts.load('80px Rd');
-let toy=null;const useToy=ep=>{LOOK.soft=ep.look==='toy';if(LOOK.soft&&!toy)toy=film(R,W*K,H*K);if(!LOOK.soft){R.autoClear=true;R.toneMapping=THREE.ACESFilmicToneMapping}};
+let toy=null;const useToy=ep=>{LOOK.soft=ep.look==='toy';LOOK.lite=ep===T.scp173||ep===T._b;if(LOOK.soft&&!toy)toy=film(R,W*K,H*K);if(!LOOK.soft){R.autoClear=true;R.toneMapping=THREE.ACESFilmicToneMapping}};
 let cur=null,curId=null;
 window.SHOTS=SHOTS;window.T=T;
 function shot(id){if(curId!==id){CAST.length=0;cur=SHOTS[id]();if(cur.flow!==0&&LOOK.soft){let d=3;for(const e in T)for(const s of T[e].shots)if(s.id===id)d=s.dur;flow(cur,d,CAST.slice())}curId=id}return cur}

@@ -172,13 +172,65 @@ def strings(ns,d,hi=1500):
     e=np.minimum(1,t/.45)*np.minimum(1,(d-t)/.6); return [filt(x,120,hi)*e for x in(L,Q)]
 shk=lambda:filt(noise(.07),5200)*np.exp(-t_(.07)/.018)
 CD=dict(C=(36,[60,64,67,72]),G=(43,[59,62,67,71]),Am=(45,[57,60,64,69]),F=(41,[57,60,65,69]),Dm=(38,[57,62,65,69]),E=(40,[56,59,64,68]),Em=(40,[59,64,67,71]))
-MOOD=[(a,m) for m,l in dict(march='knight ladder duke',arc='magi hear streams plate',epic='eight vow',tense='wind sell a_shift a_coats a_turn a_move',play='a_say',dread='hook arrive threat night hand a_hook a_why a_floor a_watch a_look a_please',sad='prep singular cheer evil a_gone',hush='first years line hours bottom a_cole a_norm',stop='out bleed silent a_cold a_scrape a_last a_light a_dad').items() for a in l.split()]; MOOD.sort(key=lambda x:st.get(x[0],(1e9,))[0])
+MOOD=[(a,m) for m,l in dict(march='knight ladder duke',arc='magi hear streams plate',epic='eight vow',tense='wind sell',dread='hook arrive threat night hand',sad='prep singular cheer evil',hush='first years line hours bottom',stop='out bleed silent').items() for a in l.split()]; MOOD.sort(key=lambda x:st.get(x[0],(1e9,))[0])
 PR=dict(play=(116,'C G Am F C G F G'),sad=(66,'Am F C G'),wonder=(92,'F G Am C'),hush=(60,'Am F'),epic=(132,'Am F C G'),warm=(74,'F G C Am F G C C'),tense=(88,'Am Am Dm E'),stop=(60,'C'),dread=(56,'Am Dm Am E'),march=(92,'Am F Dm E'),arc=(80,'Am F Dm E'))
 TUNE=[(0,76),(1.5,79),(2,76),(3,74),(4,71),(5.5,74),(6,67),(8,72),(9.5,76),(10,72),(11,69),(12,65),(13,69),(14,72),(15,74)]
 def put2(x,t,g):
     i=int(t*R)
     for c in(0,1): q=x[c][:max(0,N-i)]; mus[i:i+len(q),c]+=q*g
-if T.get('look')=='toy':
+# ---- the score of the SCP series: no tune, no beat. a low drone that never quite settles, bowed metal, a pulse, and holes of silence
+def curve(P): # [(seconds, value)..] -> smooth curve over the whole episode
+    P=sorted(P); return filt(np.interp(np.arange(N)/R,[a for a,_ in P],[b for _,b in P]),None,2.5,1)
+def drone(f,seed,hi):
+    t=np.arange(N)/R; o=np.zeros((N,2)); r=np.random.default_rng(seed)
+    for k in range(5):
+        dt=(k-2)*.0042; ph=2*np.pi*np.cumsum(f*(1+dt+.0022*np.sin(2*np.pi*(.041+.013*k)*t+r.random()*6)))/R+r.random()*6
+        x=sum(np.sin(h*ph)/h**1.15 for h in range(1,11)); p=(k-2)/2*.8; a=.6+.4*np.sin(2*np.pi*(.05+.021*k)*t+r.random()*6)
+        o[:,0]+=x*a*np.sqrt((1-p)/2); o[:,1]+=x*a*np.sqrt((1+p)/2)
+    return np.stack([filt(o[:,c],28,hi) for c in(0,1)],1)*.2
+def bowed(f,d,g=1): # a sheet of metal drawn with a bow: inharmonic, slow to speak, slightly sour
+    t=t_(d); e=np.sin(np.pi*np.clip(t/d,0,1)**.8)**1.6; o=np.zeros((len(t),2))
+    for i,q in enumerate((1,1.483,2.09,2.756,3.41,4.17,5.43)):
+        w=2*np.pi*f*q*(1+.0016*np.sin(2*np.pi*(.7+.31*i)*t+i))*t; a=(.9**i)/(1+.55*i)*(.55+.45*np.sin(2*np.pi*(.19+.11*i)*t+i*2)); p=((i*37)%10)/5-1
+        x=np.sin(w+rnd.random()*6)*a; o[:,0]+=x*np.sqrt((1-p)/2); o[:,1]+=x*np.sqrt((1+p)/2)
+    rs=filt(noise(d),f*2,f*7)*.10; o+=rs[:,None]; return o*e[:,None]*g*.3
+def pulse(f=46): # felt more than heard
+    t=t_(.9); return sweep(t,f*1.5,f,.05)*env(t,.012,.20)
+def cluster(ns,d,up=0): # many strings holding notes that do not belong together
+    t=t_(d); o=np.zeros((len(t),2)); e=np.minimum(1,(t/d)**1.7)*np.minimum(1,(d-t)/.05)
+    for i,n in enumerate(ns):
+        f=hz(n)*2**(up*(t/d)**2*(1 if i%2 else .6)/12); w=(np.cumsum(f*(1+.003*np.sin(2*np.pi*(5+.4*i)*t+i)))/R+rnd.random())%1; x=2*w-1; p=(i/(len(ns)-1))*1.6-.8; o[:,0]+=x*np.sqrt((1-p)/2); o[:,1]+=x*np.sqrt((1+p)/2)
+    return np.stack([filt(o[:,c],260,2600) for c in(0,1)],1)*e[:,None]*.09
+def put3(x,t,g):
+    i=int(t*R); q=x[:max(0,N-i)]; mus[i:i+len(q)]+=q*g
+def dark():
+    L=[]; hole=[]
+    for i,g in dict(a_hook=.9,a_say=.55,a_din1=.42,a_din2=.42,a_wed=.45,a_photo=.5,a_why=.85,a_made=.8,a_move=.95,a_shift=.75,a_cole=.55,a_cold=.8,a_gone=.75,a_neck=.5,a_coats=.8,a_r1=.7,a_r2=.75,a_r3=.8,a_floor=.85,a_scrape=.45,a_norm=.6,a_stop=.75,a_last=.7,a_turn=.75,a_lock=.8,a_watch=.7,a_almost=.5,a_light=.9,a_dad=.5,a_look=.9,a_tears=1.0,a_please=1.15).items():
+        a,d=st[i]; L+=[(a+.15,g),(a+d-.15,g*1.05)]
+    word=lambda i,wd:next(x['a'] for c in T['chunks'] for x in c['words'] if x['w'].lower().strip('.,')==wd and st[i][0]-.1<=x['a']<sum(st[i]))
+    env_=curve(L+[(0,.5),(T['dur'],0)])
+    # everything stops: when Mr Cole sneezes, when the scraping stops, when the light goes
+    for a,b in((sum(st['a_cold'])-.34,sum(st['a_cold'])+.25),(word('a_last','stopped')-.05,word('a_last','stopped')+1.15),(st['a_dad'][0]-.02,st['a_dad'][0]+.75)): hole.append((a,b)); i,j=int(a*R),int(b*R); f=int(.05*R); env_[i:j]*=.05; env_[j:j+int(.8*R)]*=np.linspace(.05,1,int(.8*R))
+    t=np.arange(N)/R; lo=drone(36.7,3,150); mid=drone(55.0*2**(.35/12),5,300); air=np.stack([filt(noise(T['dur']+1)[:N],180,520) for _ in(0,1)],1)*(.6+.4*np.sin(2*np.pi*.07*t))[:,None]
+    mus[:]=(lo*.95+mid*(.40+.25*np.sin(2*np.pi*.033*t))[:,None]+air*.05)*env_[:,None]*.36
+    # bowed metal under the turns of the story
+    for i,dt,f,d,g in(('a_hook',.1,98,4.6,.8),('a_say',1.6,73,5.5,.5),('a_wed',2.6,82,4.4,.5),('a_photo',1.0,116,4,.5),('a_why',.1,65,6,.9),('a_made',2.6,87,5.6,.75),('a_move',1.4,103,4.6,.8),('a_shift',.8,69,5.5,.7),('a_gone',.1,78,5.5,.9),('a_coats',.2,61,5.2,.7),('a_coats',4.4,92,5,.6),('a_r3',0,110,5.4,.7),('a_floor',2.6,65,6,.8),('a_scrape',1.6,49,5,.5),('a_stop',.6,87,4.4,.8),('a_turn',.2,73,5.6,.7),('a_lock',1.0,58,6.4,.8),('a_watch',2.2,98,4.5,.5),('a_look',.1,65,6,.8),('a_tears',1.5,104,5.4,.8),('a_please',.2,61,5.4,1.0)):
+        put3(bowed(f,d),st[i][0]+dt,g*.34)
+    # single cold notes, far apart, a half step from where they should be
+    for i,dt,n in(('a_say',.2,50),('a_din1',.1,51),('a_din2',1.1,45),('a_wed',.2,50),('a_wed',2.5,39),('a_photo',.2,51),('a_made',.1,45),('a_cole',.1,50),('a_cole',1.7,51),('a_gone',1.8,38),('a_neck',.1,45),('a_neck',1.1,51),('a_r1',.1,38),('a_r2',.1,39),('a_norm',.1,50),('a_almost',.1,51),('a_almost',1.0,50)):
+        put(mus,filt(piano(n,4),None,1500),st[i][0]+dt,.17,rnd.uniform(-.3,.3))
+    # a pulse when it is near, closing in
+    def beat(a,b,p0,p1,g0,g1):
+        q=a
+        while q<b: u=(q-a)/(b-a); put(mus,pulse(),q,g0+(g1-g0)*u); put(mus,pulse(41),q+.17,.6*(g0+(g1-g0)*u)); q+=p0+(p1-p0)*u
+    E_=lambda i:sum(st[i])
+    beat(.2,E_('a_hook')-.3,1.0,.62,.18,.34); beat(st['a_why'][0]+.6,E_('a_why'),1.0,1.0,.24,.24); beat(st['a_move'][0],E_('a_move')-.6,1.05,.6,.16,.34); beat(st['a_shift'][0]+1.1,E_('a_cole')-.2,1.15,1.0,.18,.14); beat(st['a_r3'][0],E_('a_floor')-.4,1.1,1.0,.18,.22); beat(st['a_stop'][0]+.8,E_('a_stop'),.95,.8,.22,.28); beat(st['a_lock'][0]+1.7,E_('a_watch'),1.2,1.0,.18,.22); beat(st['a_look'][0],E_('a_please')-.7,1.0,.52,.24,.44)
+    # strings that rise until something gives
+    for a,b,ns,up,g in((1.6,E_('a_hook')-.02,(74,75,78.5,81,81.6),3,.8),(E_('a_move')-1.9,E_('a_move')-.02,(69,70,73.4,76,76.5),4,.9),(st['a_cold'][0]+.6,E_('a_cold')-.36,(71,72,75.5,78,78.6),5,1.0),(E_('a_stop')-1.6,E_('a_stop')-.02,(66,67,70.5,73),2,.7),(st['a_light'][0]+.9,E_('a_light')-.03,(74,75,78.4,81,81.7),5,1.1),(st['a_tears'][0]+1.9,E_('a_please')-.62,(68,69,72.4,75,75.6,80),6,1.25)):
+        put3(cluster(ns,b-a,up),a,g*.62)
+if ep.startswith('scp'):
+    dark(); SC=dict(fight=[],quiet=[])
+elif T.get('look')=='toy':
     B_=[(st[i][0],m) for i,m in MOOD if i in st]+[(T['dur'],None)]
     for (a0,m),(a1,_) in zip(B_,B_[1:]):
         bpm,ch=PR[m]; b=60/bpm; ch=ch.split(); k=0; end=a1-.02; M=mus; mus=np.zeros_like(M)

@@ -55,7 +55,7 @@ export class Stage{
  focus(x,y,z){const b=this.o.sun[2];this.sun.position.set(x+b[0],y+b[1],z+b[2]);this.sun.target.position.set(x,y,z)}
  look(px,py,pz,tx,ty,tz,f=42,roll=0){const c=this.cam;c.position.set(px,py,pz);c.fov=f;c.up.set(sin(roll),cos(roll),0);c.lookAt(tx,ty,tz);c.updateProjectionMatrix();this.sky.position.copy(c.position)}
  shake(t,a,dur=.6){this.shakes.push([t,a,dur])}
- applyShake(t){let a=0;for(const[s,m,d]of this.shakes)if(t>=s&&t<s+d)a+=m*pow(1-(t-s)/d,2);const h=.0022*sin(t*1.9);const c=this.cam;c.rotateX(a*.03*sin(t*71)+h);c.rotateY(a*.03*sin(t*83+1)+.0025*sin(t*1.3));c.rotateZ(a*.02*sin(t*59+2))}
+ applyShake(t){let a=0;for(const[s,m,d]of LOOK.hits?[...this.shakes,...LOOK.hits]:this.shakes)if(t>=s&&t<s+d)a+=m*pow(1-(t-s)/d,2);const h=.0022*sin(t*1.9);const c=this.cam;c.rotateX(a*.03*sin(t*71)+h);c.rotateY(a*.03*sin(t*83+1)+.0025*sin(t*1.3));c.rotateZ(a*.02*sin(t*59+2))}
  // where a point in the world lands on the finished picture
  project(x,y,z,W,H){this.cam.updateMatrixWorld();const v=V(x,y,z).project(this.cam);return[(v.x*.5+.5)*W,(-v.y*.5+.5)*H]}
  stars(n){const r=rng(2),p=[];for(let i=0;i<n;i++){const a=r()*TAU,e=.12+r()*1.3;p.push(cos(a)*cos(e)*170,sin(e)*170,sin(a)*cos(e)*170)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));this.sky.add(new THREE.Points(g,new THREE.PointsMaterial({color:'#dfe6ff',size:2.2,sizeAttenuation:false,fog:false,transparent:true,opacity:.8})))}

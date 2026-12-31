@@ -63,5 +63,5 @@ for n,(e,v) in enumerate(EP.items()):
     s0=shots[-1]['start']+shots[-1]['dur']; end=0 if v.get('look') else 3.0
     if end: shots.append({'id':'road','start':round(s0,3),'dur':end})
     if v.get('card'): shots.append({'id':e+'_card','start':round(s0,3),'dur':v['card']}); end=v['card'] # cut to black, then the number
-    T[e]={'index':0 if e=='ep01' else n-1,'chapter':v.get('chapter'),'title':v['title'],'nodes':v.get('nodes'),'accent':v.get('accent') or ACC[e],'look':v.get('look'),'dur':round(s0+end,3),'shots':shots,'chunks':chunks,'vo':vo,'cut':v.get('cut'),'card':v.get('card'),'comm':[l[0] for l in v['lines'] if len(l)>3]}; print(e,T[e]['dur'],'s',len(chunks),'captions')
+    T[e]={'index':0 if e=='ep01' else n-1,'chapter':v.get('chapter'),'title':v['title'],'nodes':v.get('nodes'),'accent':v.get('accent') or ACC[e],'look':v.get('look'),**({'clean':1} if v.get('clean') else {}),'dur':round(s0+end,3),'shots':shots,'chunks':chunks,'vo':vo,'cut':v.get('cut'),'card':v.get('card'),'comm':[l[0] for l in v['lines'] if len(l)>3]}; print(e,T[e]['dur'],'s',len(chunks),'captions')
 json.dump(T,open(P+'/timeline.json','w'),indent=0)

@@ -495,6 +495,7 @@
   "scp": "SCP-173",
   "title": "We're Not Allowed to Blink",
   "look": "toy",
+  "clean": 1,
   "accent": "#e8ff3a",
   "card": 3.2,
   "credit": "Based on \"SCP-173\" by Moto42, from the SCP Wiki (scpwiki.com/scp-173). CC BY-SA 3.0.",

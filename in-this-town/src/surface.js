@@ -41,7 +41,12 @@ const tile=k=>{if(!tiles.has(k)){const f=F[k](),d=new Uint8Array(N*N*4);for(let 
 const mats=new Map();
 // a material with a surface. s: tiles per metre, b: how deep it feels, k: how strong its colour shows, world: pinned to the ground, wet: puddles
 // up: which way v runs on faces that look up (hair runs front to back)
-export function surf(c,kind,{s=1,b=1,k=1,r=.85,world=0,wet=0,snow=0,e,i,op,ds,vc=0,env,off=0}={}){const key=[c,kind,s,b,k,r,world,wet,e,i,op,ds,vc,env,off].join();if(mats.has(key))return mats.get(key);
+// the clean toy look: smooth plastic in a brighter version of the same colour
+const CLOTH={quilt:1,knit:1,weave:1,plaid:1,denim:1,rib:1,gingham:1},hs={};
+export const vivid=(c,kind)=>{const q=new THREE.Color(c),S=THREE.SRGBColorSpace;q.getHSL(hs,S);const f=CLOTH[kind]?1.75:kind==='hair'?1.4:1.45;if(kind==='asphalt')return q.multiplyScalar(.50);if(hs.s>.5)return q;return q.setHSL(hs.h,hs.s<.05?hs.s:max(hs.s,min(.62,hs.s*f)),hs.l<.42?hs.l*(CLOTH[kind]?1.22:1.10):hs.l,S)};
+export function surf(c,kind,{s=1,b=1,k=1,r=.85,world=0,wet=0,snow=0,e,i,op,ds,vc=0,env,off=0}={}){
+ if(E.LOOK.clean){const key=['clean',c,kind,r,wet,e,i,op,ds,vc,env].join();if(!mats.has(key))mats.set(key,new THREE.MeshStandardMaterial({color:vivid(c,kind),roughness:wet?.66:min(r,.62),metalness:0,vertexColors:!!vc,...(e?{emissive:e,emissiveIntensity:i??1}:{}),...(op?{transparent:true,opacity:op}:{}),...(ds?{side:THREE.DoubleSide}:{}),...(env!=null?{envMapIntensity:env}:{})}));return mats.get(key)}
+ const key=[c,kind,s,b,k,r,world,wet,e,i,op,ds,vc,env,off].join();if(mats.has(key))return mats.get(key);
  const m=new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0,vertexColors:!!vc,...(e?{emissive:e,emissiveIntensity:i??1}:{}),...(op?{transparent:true,opacity:op}:{}),...(ds?{side:THREE.DoubleSide}:{}),...(env!=null?{envMapIntensity:env}:{})}),u={sT:{value:tile(kind)}};
  m.customProgramCacheKey=()=>'surf'+[world,wet>0,s,b,k,wet,off].join();
  m.onBeforeCompile=q=>{Object.assign(q.uniforms,u);

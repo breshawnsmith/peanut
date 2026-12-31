@@ -11262,6 +11262,7 @@
 "nodes": null,
 "accent": "#e8ff3a",
 "look": "toy",
+"clean": 1,
 "dur": 178.904,
 "shots": [
 {

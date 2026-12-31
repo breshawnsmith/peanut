@@ -126,7 +126,7 @@ export function toy(o={}){
  const J=P.J={T,C,H,aL:P.aL,aR:P.aR,eL:P.eL,eR:P.eR,lL:P.lL,lR:P.lR,kL:P.kL,kR:P.kR,fL:P.fL,fR:P.fR,...(P.cape?{cape:P.cape}:{}),...(P.locs?{locs:P.locs}:{})};
  const hx=W*.245,LEG=.54;P.rig={pel:T,ch:C,hd:H,arm:[P.aL,P.aR],elb:[P.eL,P.eR],leg:[P.lL,P.lR],kne:[P.kL,P.kR],ank:[P.fL,P.fR],hipX:hx,th:.3,sh:.24,sole:.18,toe:.235,heel:.195,hip:y=>{T.position.y=y;P.lL.position.y+=y;P.lR.position.y+=y}};
  P.rest=()=>{T.position.set(0,.72,0);for(const k in J)J[k].rotation.set(0,0,0);P.lL.position.set(-hx,.72,0);P.lR.position.set(hx,.72,0);C.scale.setScalar(1);g.scale.setScalar(o.h);H.position.y=HY;return P};
- P.base={};P.set=f=>{P.base=f;return P};const pA=new Float32Array(38),pB=new Float32Array(38),mid=V(),fv=V();
+ P.base={};P.set=f=>{P.base=f;return P.face(f)};const pA=new Float32Array(38),pB=new Float32Array(38),mid=V(),fv=V();
  const breathe=(t,s)=>{const b=sin(t*(o.breath||1.9)+s*2);C.scale.set(1+.012*b,1+.004*b,1+.028*b);if(P.cape)P.cape.rotation.x=.08+.04*sin(t*2+s);if(P.locs)P.locs.rotation.set(.06+.04*sin(t*2+s),0,.05*sin(t*1.5+s))};
  // stand: a real person's standing recording. the feet stay put and the hips move over them. keep = how much of the recording to use
  P.act=(clip,t,k={})=>{P.rest();wear(P.rig,sample(clip,t,pA),k);g.updateMatrix();const sole=l=>{fv.set(0,-.3,0).applyQuaternion(l[0].quaternion);const q=l[0].quaternion.clone().multiply(l[1].quaternion);return fv.add(V(0,-.24,0).applyQuaternion(q)).add(l[0].position)};mid.copy(sole([P.lL,P.kL])).add(sole([P.lR,P.kR])).multiplyScalar(.5);for(const j of[T,P.lL,P.lR]){j.position.x-=mid.x;j.position.z-=mid.z}return P};

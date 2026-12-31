@@ -19,6 +19,8 @@ Each chapter becomes one "town" with one strange rule, and its last line opens t
 - `src/statue.js`, `models/s173/`: SCP-173, sculpted by `src/tools/sculpt173.py` (shape, rust and dirt) and `src/tools/concrete.py` (surface), with a jointed body, jaw and fingers.
 - `src/surface.js`, `src/grim.js`, `src/town.js`, `src/rooms.js`, `src/eye.js`: the look of the SCP series: woven, knitted, rusted and wooden surfaces made by code, worn faces and strand hair (`grim:1` on a toy), the autumn town, the rooms, and the giant eye close-up.
 - `voice/cast/`: one designed voice per character, with the description that made it (`cast.json`). Reuse these so everyone sounds the same in every chapter. Made with Qwen3-TTS (Apache-2.0) through `src/voice_design.py`, `src/voice_clone.py` and `src/voice_split.py`. Nobody's real voice is copied. Chapters 15 to 17 still use Kokoro-82M (`src/phon.mjs`, `src/tts.py`).
+- `src/takes.py`: picks the best of several readings of a passage and splits it into lines inside natural pauses. Lines read in one breath get `gap: 0` in `episodes.json`.
+- `src/motion.mjs`: writes how the SCP creature moves, frame by frame, to `<ep>.motion.json` next to `<ep>.cues.json`. `src/audio.py` needs it for the score of `scp` episodes.
 
 House style: the hero tells the story himself, in the first person and short plain sentences; a hook that lands inside five seconds; the look stays toy-like while the world is dark (storm, firelight, black void for explanations); canon numbers come from the chapter reference; one word on screen at a time, coloured by speaker; the last scene is a cliffhanger that smashes to black (`"cut"` in `episodes.json`).
 

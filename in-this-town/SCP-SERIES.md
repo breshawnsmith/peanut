@@ -4,9 +4,9 @@ Every episode is one SCP, one town and one strange rule, and stands on its own.
 
 **The idea.** Turn the SCP's containment rule into a law everyone in town has to live with. The people treat it as normal, which makes it both funny and creepy.
 
-**Narrator.** Someone who lives there, in the first person and simple words. Each town gets a new narrator and a new designed voice. Stillwater (SCP-173) belongs to **Nell**.
+**Narrator.** Someone who lives there, in the first person and simple words. Each town gets a new narrator and a new designed voice. Stillwater (SCP-173) belongs to **Nell**. She has to sound like somebody talking, not reading: write long, joined-up sentences with contractions and little hesitations, record each passage in one breath (several takes), and let `src/takes.py` pick the best and split it only inside natural pauses.
 
-**Structure (60 to 110 seconds).**
+**Structure (up to three minutes; short platforms cut off at 3:00).**
 1. 0 to 5 seconds: "In this town..." plus the rule, with the SCP on screen.
 2. Two or three quick, absurd examples of how people live with it.
 3. Someone breaks the rule, and we see what happens.
@@ -14,6 +14,12 @@ Every episode is one SCP, one town and one strange rule, and stands on its own.
 5. A last line that twists the first one, then a cut to black with the SCP number. It may be a cliffhanger that leaves a way out.
 
 **Look and sound.** The same toy-style characters, made to belong in a bad place: grey worn skin, dark circles, bloodshot eyes, real knit and quilted cloth. Detailed, lived-in autumn towns and rooms, faded film colour, and one colour that is allowed to glow (for SCP-173, its yellow-green paint). Expressive voices and one-word captions. **No happy music, ever:** only low drones, bowed metal, a slow pulse, and silence. The jokes come from the words, played straight.
+
+**Colour chapters.** Each part of the story gets one strong colour with warm pools of light in it. SCP-173: violet and amber for the town, teal and lantern light for the night watch, gold for the two days of rest, sick green for the tests, cold grey for the end. Memories are seen through the shape of an eye. Tests get a card: how many went in, how many came back.
+
+**Music.** The creature plays the score. `src/motion.mjs` writes down how fast it really moves, how near it is and whether it can be seen, for every frame, and `src/audio.py` turns that into sound: a heavy bowed voice while it moves, a dry stop and one thin held note when it freezes, a pulse that quickens as it gets nearer, and nothing at all when the town is safe. No happy music, ever.
+
+**Arms.** Arms and hands never pass through a body. `P.clear()` in `src/toy.js` bends them round the chest, hips and head in every frame; hands that hold something reach for the real object.
 
 **Movement.** Nobody shares a walk or a way of standing: each character gets their own recorded human movement (`idle`, `gait`), `tempo` and `weight`. The creature moves the same way, but only by the rules of its article.
 
@@ -34,6 +40,8 @@ Every episode is one SCP, one town and one strange rule, and stands on its own.
 Concrete, rebar and spray paint, origin unknown; cannot move while watched; attacks the neck; at least three people go in, two keep watching, the door is locked behind them; blinks are called out loud; scraping is heard when nobody is inside and any change in it must be reported; something reddish brown on the floor that has to be cleaned. The town of Stillwater, Nell and her family, and Mr. and Mrs. Cole are ours. The statue is our own design: the sculpture once pictured on the wiki belongs to its artist and may not be used commercially.
 
 **The rule of movement.** The statue is frozen in every frame where someone in the story can see it. It walks when nobody does: behind the viewer's own closing eyelids, behind Nell's back, during Mr. Cole's sneeze, alone in its box, and in the dark when the light fails.
+
+**The story.** Before the men come, three people watch the statue day and night, so one can blink while two stare, and nobody has ever slept a whole night. Two of them fall asleep and Mr. Cole sneezes. Men in white coats lock it in a box, and the whole town finally closes its eyes and sleeps for two days. But the men want to study it, and the town: every morning they pick three people. Test 1, three come back. Test 4, the twins blink together and one comes back. Test 9, the lights go off for one second and nobody does. Test 12 is Nell, her dad and Mrs. Cole, who was picked because she has a cold.
 
 **Where it stops.** The door is locked, the light has blinked twice, and it is holding Nell from behind. Dad and Mrs. Cole are staring at it, but Dad's eyes are watering and Mrs. Cole is about to sneeze. "So please, keep looking. Don't blink." The viewer's eyes start to close, the lock turns, light falls in from the door, and somebody sneezes in the dark. Nell is alive. Whoever opened the door can save her.
 

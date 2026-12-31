@@ -2,6 +2,7 @@ import * as E from './engine.js';const {THREE,Stage,V,mat,box,mesh,grp,glow,circ
 export const T=await(await fetch('/timeline.json')).json();
 // local time at which a word is spoken inside a shot: w('titan','Stage')
 export const w=(id,word,n=0)=>{for(const e in T){const s=T[e].shots.find(s=>s.id===id);if(!s)continue;const h=T[e].chunks.flatMap(c=>c.words).filter(x=>x.a>=s.start-.12&&x.a<s.start+s.dur&&x.w.replace(/[^\w'-]/g,'')===word);if(h[n])return h[n].a-s.start}console.error('no word',id,word);return 0};
+export const start=id=>{for(const e in T){const s=T[e].shots.find(s=>s.id===id);if(s)return s.start}return 0};
 export const dur=id=>{for(const e in T){const s=T[e].shots.find(s=>s.id===id);if(s)return s.dur}return 3};
 const wedge=(()=>{const s=new THREE.Shape();s.moveTo(-1,0);s.lineTo(1,0);s.lineTo(.12,1.55);s.lineTo(-.12,1.55);const g=new THREE.ExtrudeGeometry(s,{depth:2.6,bevelEnabled:false});g.translate(0,0,-1.3);return g})();
 export const NIGHT={top:'#070b26',mid:'#1c2a5c',bot:'#5b4a86',fog:'#1e2a58',near:14,far:70,hemi:['#8ea4f0','#2b2238',1.25],sun:['#b9c8ff',2.1,[-8,15,8]],stars:300};

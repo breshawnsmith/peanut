@@ -8,9 +8,9 @@ EP=json.load(open(P+'/episodes.json'))
 ACC={'ep01':'#ffb52e','ep15':'#ffc23d','ep16':'#ff6b4a','ep17':'#5fe0ff'}
 # extra seconds of picture after a line, where the image needs room to land
 HOLD={'dark':.35,'kael':.25,'wolfkill':.3,'shake':.7,'titan':1.3,'pillars':.5,'still':.35,'sky':1.5,'over':.5,'measure':.3,'eyes':.6,'wait':.5,'charge':.8,'three':1.7,'wallfall':.6,'ironmaw':.8,'memory':.3,'fly':.7,'combo':.7,'mourn':.6,'thought':.2,'hiding':1.2,'deeper':.5,'rule':.3,'volcano':.3,'joints':.2,'onetwo':.5,'burrower':.4,'lil':.8,'sword':.7,'standing':.3,'notebook':.4,'wear':.8,'north':1.0}
-OOV={'mr':'M IH S T ER','mrs':'M IH S IH Z','cole':'K OW L','ironback':'AY ER N B AE K','darius':'D ER AY AH S','magi':'M EY JH AY','kael':'K EY L','draven':'D R EY V AH N','stonecrest':'S T OW N K R EH S T','titan':'T AY T AH N','halric':'HH AE L R IH K','venn':'V EH N','elara':'IH L AA R AH','greyfangs':'G R EY F AE NG Z','emberfangs':'EH M B ER F AE NG Z','ironmaws':'AY ER N M AO Z','ironmaw':'AY ER N M AO','armour':'AA R M ER','gemscale':'JH EH M S K EY L','burrower':'B ER OW ER','regalia':'R AH G EY L Y AH','primordial':'P R AY M AO R D IY AH L','baroness':'B EH R AH N AH S','voss':'V AO S','archmage':'AA R CH M EY JH','mage':'M EY JH','magus':'M EY G AH S','aura':'AO R AH'}
+OOV={'interesting':'IH N T R AH S T IH NG','miller':'M IH L ER','nell':'N EH L','mr':'M IH S T ER','mrs':'M IH S IH Z','cole':'K OW L','ironback':'AY ER N B AE K','darius':'D ER AY AH S','magi':'M EY JH AY','kael':'K EY L','draven':'D R EY V AH N','stonecrest':'S T OW N K R EH S T','titan':'T AY T AH N','halric':'HH AE L R IH K','venn':'V EH N','elara':'IH L AA R AH','greyfangs':'G R EY F AE NG Z','emberfangs':'EH M B ER F AE NG Z','ironmaws':'AY ER N M AO Z','ironmaw':'AY ER N M AO','armour':'AA R M ER','gemscale':'JH EH M S K EY L','burrower':'B ER OW ER','regalia':'R AH G EY L Y AH','primordial':'P R AY M AO R D IY AH L','baroness':'B EH R AH N AH S','voss':'V AO S','archmage':'AA R CH M EY JH','mage':'M EY JH','magus':'M EY G AH S','aura':'AO R AH'}
 CC={'kael':'#ffe14d','darius':'#ff9d7a','halden':'#e2a6ff','elara':'#a8f0dc','amara':'#ffb0dc'}
-CC|={'dad':'#ffb27a','mom':'#ffb0dc','priest':'#c9b8ff','both':'#ffb27a'} # SCP series
+CC|={'dad':'#ffb27a','mom':'#ffb0dc','priest':'#c9b8ff','both':'#ffb27a','man':'#bfe8d4'} # SCP series
 CM={'elara':'#ffd35c','kael':'#ffeeb8'} # mind to mind
 GAP={'ep01':.22}
 # ep01: beats where the picture has to land before anyone speaks again
@@ -57,7 +57,7 @@ for n,(e,v) in enumerate(EP.items()):
             cur.append(x)
             if x[0][-1] in '.,?!': flush()
         flush()
-        end=t+d+GAP.get(e,.2)+(v.get('hold') or (H1 if e=='ep01' else HOLD)).get(i,0); s0=0 if li==0 else shots[-1]['start']+shots[-1]['dur']
+        end=t+d+v.get('gap',{}).get(i,GAP.get(e,.2))+(v.get('hold') or (H1 if e=='ep01' else HOLD)).get(i,0); s0=0 if li==0 else shots[-1]['start']+shots[-1]['dur']
         shots.append({'id':i,'start':round(s0,3),'dur':round(end-.06-s0,3)}); t=end
     for a,b in zip(chunks,chunks[1:]+[None]): a['t1']=min(b['t0'] if b else 1e9,a['words'][-1]['b']+.45)
     s0=shots[-1]['start']+shots[-1]['dur']; end=0 if v.get('look') else 3.0

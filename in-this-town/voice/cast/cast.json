@@ -25,9 +25,9 @@
   "instruct": "Black American woman in her late forties, warm, low, tired alto voice. A caring, strong mother holding back tears after a terrible day. Quiet, slow, gentle, natural."
  },
  "nell": {
-  "seed": 3,
-  "text": "In this town, we're not allowed to blink at the same time. It's because of the statue. Now we don't have a Mr. Cole. The men in the white coats said that's normal.",
-  "instruct": "Female, about nineteen years old, American accent. A warm, youthful, slightly raspy voice with a natural conversational tone, like telling a friend a true story that is strange but totally normal to her. Dry deadpan humour, expressive ups and downs in pitch, clear diction, unhurried, a little uneasy underneath."
+  "seed": 2,
+  "text": "So my dad used to wake me up at like three in the morning, and he'd go, hey, kiddo, it's your turn. And I'd grab my blanket, and we'd just sit out there together, in the cold, and stare at it. And the weird part is, I kinda miss that.",
+  "instruct": "Female, about twenty, American accent, medium-low pitch, smooth and clear with no rasp. Casual podcast conversation, natural and intimate, understated, tired but gently amused. Connected flowing phrases, relaxed rhythm that speeds up and slows down like real talking, quiet breathy phrase endings."
  },
  "scp_dad": {
   "seed": 1,

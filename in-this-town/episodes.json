@@ -504,7 +504,7 @@
    "a_din1": 0.25,
    "a_din2": 0.8,
    "a_wed": 1.0,
-   "a_photo": 1.45,
+   "a_photo": 1.35,
    "a_why": 0.12,
    "a_made": 0.25,
    "a_move": 1.7,
@@ -520,7 +520,7 @@
    "c_blink": 2.3,
    "c_sleep": 1.6,
    "c_nice": 1.5,
-   "d_study": 0.35,
+   "d_study": 0.9,
    "d_pick": 0.05,
    "d_you": 0.55,
    "d_one": 0.1,
@@ -540,7 +540,7 @@
    "a_almost": 0.5,
    "a_light": 1.8,
    "a_dad": 0.9,
-   "a_look": 0.7,
+   "a_look": 0.45,
    "a_tears": 0.7,
    "e_knew": 1.2,
    "a_please": 2.3
@@ -733,6 +733,29 @@
     "a_please",
     "So please, just keep looking. Don't blink."
    ]
-  ]
+  ],
+  "gap": {
+   "a_hook": 0,
+   "a_why": 0,
+   "a_made": 0,
+   "b_watch": 0,
+   "b_turns": 0,
+   "a_cole": 0,
+   "a_gone": 0,
+   "a_coats": 0,
+   "c_quiet": 0,
+   "c_blink": 0,
+   "c_sleep": 0,
+   "d_study": 0,
+   "d_one": 0,
+   "d_dark": 0,
+   "a_scrape": 0,
+   "a_norm": 0,
+   "a_stop": 0,
+   "a_turn": 0,
+   "a_watch": 0,
+   "a_look": 0,
+   "a_tears": 0
+  }
  }
 }

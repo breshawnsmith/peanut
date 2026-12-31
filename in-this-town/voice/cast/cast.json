@@ -48,5 +48,10 @@
   "seed": 1,
   "text": "Blinking. Don't you look away. Not again. Blinking.",
   "instruct": "American woman in her sixties, a quiet widow with a thin, dry, slightly shaky voice. Serious and cold, clear pause between each sentence."
+ },
+ "scp_man": {
+  "seed": 1,
+  "text": "Interesting. You. You. And you. Begin test twelve. Interesting.",
+  "instruct": "Male scientist in his fifties, American accent, calm flat clinical baritone, quiet, precise and emotionless, slightly nasal, speaking softly through an intercom. Mildly curious, never warm. Clear pause between each sentence."
  }
 }

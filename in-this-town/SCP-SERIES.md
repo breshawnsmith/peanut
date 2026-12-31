@@ -6,7 +6,7 @@ Every episode is one SCP, one town and one strange rule, and stands on its own.
 
 **Narrator.** Someone who lives there, in the first person and simple words. Each town gets a new narrator and a new designed voice. Stillwater (SCP-173) belongs to **Nell**.
 
-**Structure (60 to 90 seconds).**
+**Structure (60 to 110 seconds).**
 1. 0 to 5 seconds: "In this town..." plus the rule, with the SCP on screen.
 2. Two or three quick, absurd examples of how people live with it.
 3. Someone breaks the rule, and we see what happens.

@@ -13,7 +13,7 @@ let paintT;const paint=()=>paintT||(paintT=(()=>{const tx=E.canvasTex(1100,1210,
   for(const[x,y,a,b,o]of[[-.142,.515,.118,.108,.4],[.15,.53,.136,.124,2.1]]){for(let k=0;k<TAU*1.1;k+=.035){const f=1+.06*sin(k*2+o)+.03*sin(k*5);dot(X(x)+cos(k+o)*a*1100*f,Y(y)+sin(k+o)*b*1100*f,24+7*sin(k*1.3+o),.92)}mist(X(x),Y(y),200,500)}
   for(let u=0;u<=1;u+=.006){const x=lerp(-.31,.31,u),y=.215+1.05*x*x;for(const s of[-1,1])dot(X(x),Y(y)+s*(50-16*abs(u-.5)),17+5*sin(u*23+s),.85)}for(let i=0;i<10;i++){const x=-.27+i*.06,y=.215+1.05*x*x;for(let k=-66;k<=66;k+=6)dot(X(x)+k*.1*(i-4.5)/3,Y(y)+k,9,.8)}mist(X(0),Y(.22),380,900);
   for(const[x,y,l]of[[-.2,.42,170],[-.11,.41,260],[-.16,.41,90],[.1,.42,120],[.19,.42,290],[.24,.45,130],[-.25,.24,150],[-.1,.17,210],[.05,.16,140],[.2,.2,240],[.27,.25,110]])drip(X(x),Y(y),l,6+l*.012)});tx.anisotropy=8;return tx})());
-const SH=[];export const paintGlow=k=>SH.forEach(u=>u.uGlow.value=k);
+const SH=[];export const STATUES=[];export const paintGlow=k=>SH.forEach(u=>u.uGlow.value=k);
 function skin(o){const m=new THREE.MeshStandardMaterial({color:'#fff',roughness:.8,metalness:0}),u={cA:{value:cA},cN:{value:cN},pT:{value:paint()},uP:{value:o.paint??-1},uB:{value:o.blood||0},uGlow:{value:.05},uD:{value:.30}};m.userData.u=u;m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 wear4;varying vec3 vP;varying vec3 vO;varying vec4 vW;').replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;vO=normal;vW=wear4;');
  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
@@ -54,4 +54,4 @@ export function statue(o={}){const mats={},M=(k,q)=>mats[k]||(mats[k]=skin(q)),m
  const RM=new THREE.Matrix4(),ru=V(),rz=V();P.reach=(s,x,y,z,k=1,up=.2,wrist=null)=>{g.updateWorldMatrix(true,true);const a=s<0?P.aL:P.aR,e=s<0?P.eL:P.eR,h=s<0?P.hL:P.hR,A=.68,D=.96,p=C.worldToLocal(V(x,y,z)).sub(a.position),L=clamp(p.length(),.4,A+D-.01);ru.copy(p).normalize();const an=Math.acos(clamp((A*A+L*L-D*D)/(2*A*L),-1,1));rz.set(s*1.0,up*2-1,-.45);rz.addScaledVector(ru,-rz.dot(ru)).normalize();const el=ru.clone().multiplyScalar(cos(an)).addScaledVector(rz,sin(an)),fo=ru.clone().multiplyScalar(L).addScaledVector(el,-A).normalize(),zz=fo.clone().addScaledVector(el,-fo.dot(el)).normalize(),yy=el.clone().negate();RM.makeBasis(V().crossVectors(yy,zz),yy,zz);q.setFromRotationMatrix(RM);a.quaternion.slerp(q,k);e.rotation.set(lerp(e.rotation.x,-Math.acos(clamp(el.dot(fo),-1,1)),k),0,0);if(wrist)h.rotation.set(...wrist);return P};
  P.glow=k=>{for(const m in mats)mats[m].userData.u.uGlow.value=k;return P};P.dark=k=>{for(const m in mats)mats[m].userData.u.uD.value=k;return P};P.eyes(.35);P.glow(.06);P.at(0,0);P.act('i_zombie',0,{sway:.4});
  // old name, kept for scenes that only need it standing there
- P.pose=()=>P;return P}
+ P.pose=()=>P;STATUES.push(P);return P}

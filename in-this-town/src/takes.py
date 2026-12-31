@@ -1,6 +1,6 @@
 """Narration read in long breaths -> one wav per line, cut only inside natural pauses. No trimming, no fades, one level per breath.
 usage: takes.py <whisper model> <jobs.json> <outdir>   jobs: [{"lines":[[id,text],..],"takes":[wav,..],"f0":234}]"""
-import sys,json,re,difflib,numpy as np,soundfile as sf,parselmouth
+import os,sys,json,re,difflib,numpy as np,soundfile as sf,parselmouth
 from scipy.signal import resample_poly
 from faster_whisper import WhisperModel
 M=WhisperModel(sys.argv[1],device='cpu',compute_type='int8',cpu_threads=int(__import__('os').environ.get('THREADS',4)));out=sys.argv[3]
@@ -17,8 +17,13 @@ for j in json.load(open(sys.argv[2])):
         got=[x for w in W for x in (N(w.word) or [''])];m=difflib.SequenceMatcher(a=want,b=got,autojunk=False);ok=m.ratio()
         s=parselmouth.Sound(a,r);p=s.to_pitch_ac(.01,75,voicing_threshold=.5,pitch_ceiling=500).selected_array['frequency'];p=p[p>0];f0=np.median(p);h=s.to_harmonicity_cc().values;h=h[h>-100].mean()
         e=20*np.log10(env(a,r));gaps=(e<e.max()-38).mean();pace=len(want)/(len(a)/r)
-        score=ok*40-abs(12*np.log2(f0/j['f0']))*.9+h*.35-abs(pace-3.0)*2-gaps*6
-        print(f"{f} match {ok:.2f} f0 {f0:.0f} hnr {h:.1f} pace {pace:.1f} gaps {gaps:.2f} -> {score:.1f}",flush=True)
+        ix={};[ix.update({b.a+k:b.b+k for k in range(b.size)}) for b in m.get_matching_blocks()];ow=[i for i,w in enumerate(W) for _ in (N(w.word) or [''])];c=0;bad=0
+        for (_,t),hold in zip(j['lines'][:-1],j.get('hold',[0]*99)):
+            c+=len(N(t))
+            if c in ix and c-1 in ix:x,y=W[ow[ix[c-1]]].end,W[ow[ix[c]]].start;q=e[int(max(0,x-.12)*100):int((y+.12)*100)+2].min()-e.max();bad+=max(0,q+40)*(.35 if hold>.3 else .12)
+            else:bad+=4
+        score=-bad+ok*40-abs(12*np.log2(f0/j['f0']))*.9+h*.35-abs(pace-3.0)*2-gaps*6
+        print(f"{f} match {ok:.2f} f0 {f0:.0f} hnr {h:.1f} pace {pace:.1f} gaps {gaps:.2f} cuts {bad:.1f} -> {score:.1f}",flush=True)
         if best is None or score>best[0]:best=(score,f,a,r,W,m,got)
     sc,f,a,r,W,m,got=best;e=env(a,r);cuts=[0];n=0
     # which word starts each line

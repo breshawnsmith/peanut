@@ -129,8 +129,34 @@ def drip():
     t=t_(.4); return norm(sweep(t,900,1500,.018)*np.exp(-t/.03)+.3*np.sin(2*np.pi*620*t)*np.exp(-t/.05))
 def bucket():
     t=t_(.8); return norm(sum(np.sin(2*np.pi*f*t)*np.exp(-t/d) for f,d in((540,.12),(1260,.08),(2210,.05)))*(1+.5*np.sin(2*np.pi*9*t))+.2*filt(noise(.8),1000,4000)*env(t,.002,.02))
-FX={k:v for k,v in globals().items() if callable(v) and k in 'boom thud crack whoosh zap beam chime pop tick growl roar howl steps riser wind heart coin bell drag buzz squelch creak hooves step1 horn fizz sizzle slam shing cheer scrape1 scrape cstep blinkk rain thunder shutter spray hum fork inhale achoo snap marker lock mop drip bucket'.split()}
-G=dict(boom=.62,thud=.42,crack=.36,whoosh=.3,zap=.4,beam=.3,chime=.2,pop=.13,tick=.14,growl=.42,roar=.62,howl=.26,steps=.34,riser=.2,wind=.24,heart=.6,coin=.17,bell=.3,drag=.3,buzz=.12,squelch=.3,creak=.2,hooves=.3,step1=.3,horn=.2,fizz=.22,sizzle=.26,slam=.5,shing=.12,cheer=.26,scrape1=.5,cstep=.42,scrape=.5,blinkk=.34,rain=.13,thunder=.55,shutter=.36,spray=.24,hum=.07,fork=.14,inhale=.3,achoo=.6,snap=.42,marker=.24,lock=.4,mop=.24,drip=.24,bucket=.16)
+def sigh(d=1.5):
+    t=t_(d); n=noise(d); e=np.minimum(1,t/.10)*np.exp(-np.maximum(0,t-.1)/.38); return norm((filt(n,380,1000)*1.0+filt(n,1000,2300)*.55*np.exp(-t/.35)+.25*filt(n,2300,5000)*np.exp(-t/.2))*e)
+def hush(): return sigh(2.2)
+def bird():
+    x=np.zeros(int(2.4*R))
+    for a,f0,f1 in((0,3100,3900),(.16,3900,3300),(.34,3400,4100),(1.35,2900,3600),(1.52,3700,3100)): t=t_(.11); c=np.sin(2*np.pi*np.cumsum(f0+(f1-f0)*t/.11)/R)*np.sin(np.pi*t/.11)**1.5; i=int(a*R); x[i:i+len(c)]+=c*rnd.uniform(.5,1)
+    return norm(x)
+def snore():
+    d=2.2; t=t_(d); n=filt(noise(d),90,900); g=np.clip(np.sin(2*np.pi*np.cumsum(27+5*np.sin(2*np.pi*.7*t))/R)*3,0,1); return norm(n*g*np.sin(np.pi*np.clip(t/.95,0,1))**1.3+.35*filt(noise(d),300,1500)*np.sin(np.pi*np.clip((t-1.1)/.9,0,1))**1.4)
+def pencil():
+    d=1.15; t=t_(d); g=np.clip(np.interp(t,np.linspace(0,d,20),rnd.random(20))*1.7-.45,0,1); return norm(filt(noise(d),1700,6200)*g*np.minimum(1,(d-t)/.1)*(1+.4*np.sin(2*np.pi*61*t)))
+def stamp():
+    t=t_(.35); return norm(sweep(t,150,62,.03)*env(t,.002,.06)+.8*filt(noise(.35),300,2600)*env(t,.001,.018))
+def paper():
+    d=.6; t=t_(d); g=np.clip(np.interp(t,np.linspace(0,d,26),rnd.random(26))*1.8-.5,0,1); return norm(filt(noise(d),1200,8000)*g*np.sin(np.pi*t/d)**.6)
+def low():
+    d=1.9; t=t_(d); return norm(np.tanh(1.5*np.sin(2*np.pi*(46*t-2.2*t*t))+.3*np.sin(2*np.pi*69.5*t))*np.minimum(1,t/.05)*np.exp(-t/.6))
+def chair(): return norm(np.pad(creak(),(0,int(.1*R)))*.6+np.pad(thud(),(int(.35*R),0))[:int(1.0*R)]*.5) if 0 else creak()
+def hatfall():
+    t=t_(.4); return norm(filt(noise(.4),60,700)*env(t,.004,.05)+.5*sweep(t,110,70,.03)*env(t,.003,.05))
+def mopfall():
+    x=np.zeros(int(1.3*R))
+    for a,g in((0,1),(.17,.6),(.29,.4),(.37,.25),(.43,.15)): t=t_(.3); c=(np.sin(2*np.pi*410*t)*np.exp(-t/.04)+.6*np.sin(2*np.pi*930*t)*np.exp(-t/.025)+.8*filt(noise(.3),300,3000)*np.exp(-t/.012)); i=int(a*R); x[i:i+len(c)]+=c*g
+    return norm(x)
+def click():
+    d=.5; t=t_(d); return norm(filt(noise(d),1500,6000)*np.exp(-t/.004)+.25*np.sin(2*np.pi*1720*t)*np.exp(-t/.12)*np.minimum(1,t/.03)+.12*np.sign(np.sin(2*np.pi*120*t))*np.minimum(1,(d-t)/.1))
+FX={k:v for k,v in globals().items() if callable(v) and k in 'boom thud crack whoosh zap beam chime pop tick growl roar howl steps riser wind heart coin bell drag buzz squelch creak hooves step1 horn fizz sizzle slam shing cheer scrape1 scrape cstep blinkk rain thunder shutter spray hum fork inhale achoo snap marker lock mop drip bucket sigh hush bird snore pencil stamp paper low chair hatfall mopfall click'.split()}
+G=dict(boom=.62,thud=.42,crack=.36,whoosh=.3,zap=.4,beam=.3,chime=.2,pop=.13,tick=.14,growl=.42,roar=.62,howl=.26,steps=.34,riser=.2,wind=.24,heart=.6,coin=.17,bell=.3,drag=.3,buzz=.12,squelch=.3,creak=.2,hooves=.3,step1=.3,horn=.2,fizz=.22,sizzle=.26,slam=.5,shing=.12,cheer=.26,scrape1=.5,cstep=.42,scrape=.5,blinkk=.34,rain=.13,thunder=.55,shutter=.36,spray=.24,hum=.07,fork=.14,inhale=.3,achoo=.6,snap=.42,marker=.24,lock=.4,mop=.24,drip=.24,bucket=.16,sigh=.30,hush=.26,bird=.045,snore=.13,pencil=.16,stamp=.40,paper=.2,low=.5,chair=.16,hatfall=.4,mopfall=.34,click=.24)
 def put(b,x,t,g=1,p=0):
     i=int(t*R)
     if i<0: x=x[-i:]; i=0
@@ -203,31 +229,70 @@ def cluster(ns,d,up=0): # many strings holding notes that do not belong together
     return np.stack([filt(o[:,c],260,2600) for c in(0,1)],1)*e[:,None]*.09
 def put3(x,t,g):
     i=int(t*R); q=x[:max(0,N-i)]; mus[i:i+len(q)]+=q*g
-def dark():
-    L=[]; hole=[]
-    for i,g in dict(a_hook=.9,a_say=.55,a_din1=.42,a_din2=.42,a_wed=.45,a_photo=.5,a_why=.85,a_made=.8,a_move=.95,a_shift=.75,a_cole=.55,a_cold=.8,a_gone=.75,a_neck=.5,a_coats=.8,a_r1=.7,a_r2=.75,a_r3=.8,a_floor=.85,a_scrape=.45,a_norm=.6,a_stop=.75,a_last=.7,a_turn=.75,a_lock=.8,a_watch=.7,a_almost=.5,a_light=.9,a_dad=.5,a_look=.9,a_tears=1.0,a_please=1.15).items():
-        a,d=st[i]; L+=[(a+.15,g),(a+d-.15,g*1.05)]
-    word=lambda i,wd:next(x['a'] for c in T['chunks'] for x in c['words'] if x['w'].lower().strip('.,')==wd and st[i][0]-.1<=x['a']<sum(st[i]))
-    env_=curve(L+[(0,.5),(T['dur'],0)])
-    # everything stops: when Mr Cole sneezes, when the scraping stops, when the light goes
-    for a,b in((sum(st['a_cold'])-.34,sum(st['a_cold'])+.25),(word('a_last','stopped')-.05,word('a_last','stopped')+1.15),(st['a_dad'][0]-.02,st['a_dad'][0]+.75)): hole.append((a,b)); i,j=int(a*R),int(b*R); f=int(.05*R); env_[i:j]*=.05; env_[j:j+int(.8*R)]*=np.linspace(.05,1,int(.8*R))
-    t=np.arange(N)/R; lo=drone(36.7,3,150); mid=drone(55.0*2**(.35/12),5,300); air=np.stack([filt(noise(T['dur']+1)[:N],180,520) for _ in(0,1)],1)*(.6+.4*np.sin(2*np.pi*.07*t))[:,None]
-    mus[:]=(lo*.95+mid*(.40+.25*np.sin(2*np.pi*.033*t))[:,None]+air*.05)*env_[:,None]*.36
-    # bowed metal under the turns of the story
-    for i,dt,f,d,g in(('a_hook',.1,98,4.6,.8),('a_say',1.6,73,5.5,.5),('a_wed',2.6,82,4.4,.5),('a_photo',1.0,116,4,.5),('a_why',.1,65,6,.9),('a_made',2.6,87,5.6,.75),('a_move',1.4,103,4.6,.8),('a_shift',.8,69,5.5,.7),('a_gone',.1,78,5.5,.9),('a_coats',.2,61,5.2,.7),('a_coats',4.4,92,5,.6),('a_r3',0,110,5.4,.7),('a_floor',2.6,65,6,.8),('a_scrape',1.6,49,5,.5),('a_stop',.6,87,4.4,.8),('a_turn',.2,73,5.6,.7),('a_lock',1.0,58,6.4,.8),('a_watch',2.2,98,4.5,.5),('a_look',.1,65,6,.8),('a_tears',1.5,104,5.4,.8),('a_please',.2,61,5.4,1.0)):
-        put3(bowed(f,d),st[i][0]+dt,g*.34)
-    # single cold notes, far apart, a half step from where they should be
-    for i,dt,n in(('a_say',.2,50),('a_din1',.1,51),('a_din2',1.1,45),('a_wed',.2,50),('a_wed',2.5,39),('a_photo',.2,51),('a_made',.1,45),('a_cole',.1,50),('a_cole',1.7,51),('a_gone',1.8,38),('a_neck',.1,45),('a_neck',1.1,51),('a_r1',.1,38),('a_r2',.1,39),('a_norm',.1,50),('a_almost',.1,51),('a_almost',1.0,50)):
-        put(mus,filt(piano(n,4),None,1500),st[i][0]+dt,.17,rnd.uniform(-.3,.3))
-    # a pulse when it is near, closing in
-    def beat(a,b,p0,p1,g0,g1):
-        q=a
-        while q<b: u=(q-a)/(b-a); put(mus,pulse(),q,g0+(g1-g0)*u); put(mus,pulse(41),q+.17,.6*(g0+(g1-g0)*u)); q+=p0+(p1-p0)*u
-    E_=lambda i:sum(st[i])
-    beat(.2,E_('a_hook')-.3,1.0,.62,.18,.34); beat(st['a_why'][0]+.6,E_('a_why'),1.0,1.0,.24,.24); beat(st['a_move'][0],E_('a_move')-.6,1.05,.6,.16,.34); beat(st['a_shift'][0]+1.1,E_('a_cole')-.2,1.15,1.0,.18,.14); beat(st['a_r3'][0],E_('a_floor')-.4,1.1,1.0,.18,.22); beat(st['a_stop'][0]+.8,E_('a_stop'),.95,.8,.22,.28); beat(st['a_lock'][0]+1.7,E_('a_watch'),1.2,1.0,.18,.22); beat(st['a_look'][0],E_('a_please')-.7,1.0,.52,.24,.44)
+def dark(): # the creature plays the score. every frame of its movement is in motion.json (see motion.mjs)
+    MV=json.load(open(cues.replace('.cues.','.motion.'))); F=int(np.ceil(T['dur']*30))+2; A=np.zeros((F,5)); A[:,1]=99
+    for i,fr in MV.items(): a=round(st[i][0]*30); fr=np.array(fr); A[a:a+len(fr)]=fr[:F-a]
+    see,dist,sp,root_,cutf=A.T; sp=np.where(cutf>0,0,sp); word=lambda i,wd,n=0:[x['a'] for c in T['chunks'] for x in c['words'] if x['w'].lower().strip('.,')==wd and st[i][0]-.1<=x['a']<sum(st[i])][n]; E_=lambda i:sum(st[i]); cue=lambda i,k,n=0:st[i][0]+[c[0] for s_ in C if s_['id']==i for c in s_['cues'] if c[1]==k][n]
+    # once it has happened with the lights off or all eyes shut, there is nothing to see, but it did move
+    for a,b,v_ in((cue('d_twins','blinkk'),cue('d_twins','boom')-.12,7),): sp[int(a*30):int(b*30)]=v_*(.6+.4*np.sin(np.arange(int(b*30)-int(a*30))*.9)**2); dist[int(a*30):int(b*30)]=5
+    up=lambda x:np.interp(np.arange(N)/R,np.arange(F)/30,x)
+    mv=np.clip(sp-.55,0,14)/6; mv=mv**.65; near=np.clip((11-dist)/8,0,1)*((dist<90)*1.); fast=np.clip(sp/12,0,1)
+    m1=up(mv); at,rl=np.exp(-1/(.018*R)),np.exp(-1/(.05*R)); m1=np.maximum(filt(m1,None,14,1),0); nr=filt(up(near),None,1.6,1); fs_=filt(up(fast),None,5,1); t=np.arange(N)/R
+    seen=up(see*(dist<90)); still=np.clip(1-m1*3,0,1)*filt(seen,None,1.2,1)
+    # 1. movement: a bow dragged over something heavy. faster and nearer is higher, louder, rougher
+    f=33*2**(1.15*nr+.55*fs_); ph=np.cumsum(f)/R; saw=2*(ph%1)-1+.7*(2*((ph*1.498)%1)-1)+.5*(2*((ph*2.012+.3)%1)-1); grit=noise(T['dur']+1)[:N]; ss=np.clip((np.sin(2*np.pi*np.cumsum(13+22*fs_)/R)+.35*filt(noise(T['dur']+1)[:N],None,40)*8),-1,1)*.5+.5
+    lo_,hi_=filt(saw,40,260),filt(saw,200,1500); gr=filt(grit,220,1500)*ss; gh=filt(grit,1500,4200)*ss**2; vox=np.tanh(1.6*(lo_*1.2+hi_*(.25+.9*fs_)+gr*.8+gh*.5*fs_)); pan=.35*np.sin(2*np.pi*.6*t)
+    mvx=vox*m1*(.35+.65*nr); mus[:,0]+=mvx*np.sqrt((1-pan)/2)*.42; mus[:,1]+=mvx*np.sqrt((1+pan)/2)*.42
+    # 2. the moment it starts, and the moment it stops
+    on_=sp>1.6; k=0; last=-9
+    while k<F-1:
+        if on_[k]:
+            e=k
+            while e<F-1 and (on_[e] or on_[min(F-1,e+1)] or on_[min(F-1,e+2)]): e+=1
+            n=near[k:e+1].max(); g=.25+.75*n
+            if k/30-last>.25 and e-k>2: put(mus,taiko(),k/30,.34*g); put(mus,filt(taiko(),None,120),k/30,.30*g)
+            if e-k>4: put(mus,filt(crack(),120,900)[:int(.35*R)]*np.exp(-t_(.35)/.05),e/30,.42*g); put3(bowed(1180*(1+.06*n),2.2,.5),e/30+.05,.10*g)
+            last=e/30; k=e+1
+        else: k+=1
+    # 3. held still by somebody looking: one thin note that must not move either
+    gl=sum(np.sin(2*np.pi*q*t+i*2)*(.6+.4*np.sin(2*np.pi*(.11+.07*i)*t+i)) for i,q in enumerate((554.4,587.3,1174.7,1108.7,1661))); calm=np.zeros(N); a0,a1,b1=word('c_quiet','nobody'),E_('c_nice')-1.3,E_('c_nice')
+    box=curve([(0,1),(cue('a_coats','slam'),1),(cue('a_coats','slam')+.25,.25),(a0,.22),(a0+.8,0),(a1,0),(a1+.6,.45),(T['dur'],.6)]) # how much of it is in the room, and how afraid everybody is
+    mus[:]+=(gl*still*nr*.011)[:,None]*np.array([1,.86])
+    # 4. the floor under everything: thicker the nearer it is, thin while it is shut away, gone while the town sleeps
+    lo=drone(36.7,3,150); mid=drone(55.0*2**(.35/12),5,300); air=np.stack([filt(noise(T['dur']+1)[:N],180,520) for _ in(0,1)],1)*(.6+.4*np.sin(2*np.pi*.07*t))[:,None]
+    fl=(box*.42+nr*.62+m1*.25); fl=filt(fl,None,2.5,1); mus[:]+=(lo*.95+mid*(.30+.5*nr)[:,None]+air*.05)*fl[:,None]*.34
+    # 5. a pulse, only when it is near: the nearer, the quicker
+    q=.3
+    while q<T['dur']-4:
+        k=min(F-1,int(q*30)); n=near[k]*(dist[k]<90)
+        if n>.18: put(mus,pulse(),q,.05+.36*n**1.3); put(mus,pulse(41),q+.17,.6*(.05+.36*n**1.3)); q+=1.18-.62*n
+        else: q+=.1
+    # 6. two days without it: open strings breathing in and out, no tune
+    q=a0+.15; k=0
+    while q<a1-.4:
+        d=min(4.6,a1+.35-q)
+        if d<1: break
+        x=strings([[38,45,57,62],[38,45,55,64],[36,43,55,62]][k%3],d,620); put3(np.stack(x,1)*(np.sin(np.pi*np.clip(t_(d)/d,0,1))**.7)[:,None],q,.030); q+=3.1; k+=1
+    # 7. the men and their tests: a clock that does not care
+    for a,b in((st['d_study'][0]+.4,cue('d_twins','blinkk')),(st['d_int'][0]+.2,cue('d_dark','zap')-.05),(cue('d_dark','mopfall')+.6,E_('d_wrote')),(st['d_begin'][0]+.2,E_('d_begin')),(st['e_knew'][0]+.1,E_('e_knew'))):
+        q=np.ceil(a/.75)*.75; j=0
+        while q<b: put(mus,filt(norm(tick()),900,5000)*.8+0,q,.085 if j%2 else .13,.25 if j%2 else -.25); q+=.75; j+=1
+    for i,dt,n in(('d_study',.1,38),('d_study',2.8,39),('d_you',.05,50),('d_one',.1,45),('a_floor',.1,51),('d_int',.3,50),('d_wrote',.2,39),('d_begin',.1,38),('a_norm',.1,50),('a_say',.2,50),('a_wed',.2,50),('a_photo',.2,51),('b_tired',.1,45),('a_cole',.1,50),('a_neck',.1,45),('a_turn',.2,38),('a_almost',.1,51)): put(mus,filt(piano(n,4),None,1300),st[i][0]+dt,.16,rnd.uniform(-.3,.3))
+    # it is seen for the first time in a while: metal, bowed, in the distance
+    k=0; gone=99
+    while k<F:
+        if see[k] and dist[k]<90:
+            if gone>40: put3(bowed(58+34*rnd.random(),5.2,.9),k/30,.30*(.35+.65*near[k]))
+            gone=0
+        else: gone+=1
+        k+=1
     # strings that rise until something gives
-    for a,b,ns,up,g in((1.6,E_('a_hook')-.02,(74,75,78.5,81,81.6),3,.8),(E_('a_move')-1.9,E_('a_move')-.02,(69,70,73.4,76,76.5),4,.9),(st['a_cold'][0]+.6,E_('a_cold')-.36,(71,72,75.5,78,78.6),5,1.0),(E_('a_stop')-1.6,E_('a_stop')-.02,(66,67,70.5,73),2,.7),(st['a_light'][0]+.9,E_('a_light')-.03,(74,75,78.4,81,81.7),5,1.1),(st['a_tears'][0]+1.9,E_('a_please')-.62,(68,69,72.4,75,75.6,80),6,1.25)):
-        put3(cluster(ns,b-a,up),a,g*.62)
+    sn=E_('a_cold')-1.18
+    for a,b,ns,u_,g in((word('a_cold','cold'),sn,(71,72,75.5,78,78.6),5,1.0),(word('d_twins','blink')-1.2,cue('d_twins','blinkk'),(74,75,78.4,81),3,.8),(st['a_light'][0]+1.2,E_('a_light')-.03,(74,75,78.4,81,81.7),5,1.0),(word('a_look','it',-1) if 0 else st['a_tears'][0]+.6,E_('a_tears'),(66,67,70.5,73),2,.6),(st['a_please'][0]+.8,E_('a_please')-.62,(68,69,72.4,75,75.6,80),6,1.25)): put3(cluster(ns,b-a,u_),a,g*.6)
+    # and nothing at all
+    ss_=word('a_last','stopped')
+    for a,b in((E_('a_cold')-.34,E_('a_cold')+.25),(ss_-.05,ss_+1.0),(st['a_dad'][0]-.02,st['a_dad'][0]+.7),(cue('d_twins','boom')-.10,cue('d_twins','boom')-.005),(cue('d_dark','boom')-.12,cue('d_dark','boom')-.01)):
+        i,j=int(a*R),int(b*R); f_=int(min(.5,(b-a)*.8)*R); mus[i:j]*=.04; mus[j:j+f_]*=np.linspace(.04,1,f_)[:,None]
 if ep.startswith('scp'):
     dark(); SC=dict(fight=[],quiet=[])
 elif T.get('look')=='toy':
@@ -305,12 +370,16 @@ for i,t in T['vo']:
         for det,dl,g_ in((994,.017,.5),(1007,.031,.5),(500,.045,.16)):
             c=resample_poly(a,1000,det)[:L_-int(dl*R)] if det!=500 else resample_poly(a,1000,1994)[:L_-int(dl*R)]; w_[int(dl*R):int(dl*R)+len(c)]+=c*g_
         h=filt(a,250,5000); e_=fftconvolve(h,ir[:int(1.05*R),0])[:L_]; w_[:len(e_)]+=e_*.38*np.sqrt((h**2).mean())/(np.sqrt((e_**2).mean())+1e-9); a=w_
+    if ep=='scp173' and i=='d_int': a=filt(a,140,2100)*1.15
+    if ep=='scp173' and i=='d_begin': a=norm(np.tanh(3*norm(filt(a,420,3300))))*np.abs(a).max()*.75
     a=a[:N-n]; v[n:n+len(a)]+=a
 v=v/np.sqrt((v[np.abs(v)>.01]**2).mean())*.15; v=np.tanh(v*1.25)/1.25
-e=np.sqrt(np.maximum(0,filt(v**2,None,5,1))); duck=1/(1+13*e)
+e=np.sqrt(np.maximum(0,filt(v**2,None,5,1))); duck=1/(1+(8 if ep.startswith('scp') else 13)*e)
 m=np.stack([v,v],1)*1.05+fx*duck[:,None]*.8+mus*duck[:,None]*1.25
 if CUT: # smash to black: everything stops at once, one low hit rings on
     c=int((T['dur']-CUT)*R); m[c:]*=np.exp(-np.arange(N-c)/R/.012)[:,None]; q=boom()[:N-c]*.55; m[c:c+len(q)]+=q[:,None]
 f=int((.12 if CUT else .5)*R); m[-f:]*=np.linspace(1,0,f)[:,None]; m=np.tanh(m*.95)
+import os
+if os.environ.get('STEM'): sf.write(os.environ['STEM'],mus/np.abs(mus).max(),R) # the score alone
 sf.write(outf,m*.97/np.abs(m).max(),R)
 rms=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1); print('voice',rms(v),'fx',rms(fx*duck[:,None]*.8),'music',rms(mus*duck[:,None]*1.25),'dur',N/R)

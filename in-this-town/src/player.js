@@ -1,5 +1,5 @@
 import {THREE,clamp,ease,out,ramp,back,sin,floor,PI} from './engine.js';
-import {LOOK} from './engine.js';import {film} from './film.js';import {SHOTS} from './shots.js';
+import {LOOK} from './engine.js';import {film} from './film.js';import {SHOTS} from './shots.js';import {CAST} from './toy.js';import {flow} from './flow.js';
 const W=1080,H=1920,q=new URLSearchParams(location.search),K=+(q.get('k')||1);
 const c2=document.getElementById('c');c2.width=W*K;c2.height=H*K;const g=c2.getContext('2d');
 const R=new THREE.WebGLRenderer({antialias:q.get('aa')!=='0',preserveDrawingBuffer:true});R.setSize(W*K,H*K,false);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.25;
@@ -8,7 +8,8 @@ const [b1,x1]=mk(W/5,H/5),[b2,x2]=mk(W/24,H/24);
 const T=await(await fetch('/timeline.json')).json();await document.fonts.load('80px Cap');await document.fonts.load('80px Rd');
 let toy=null;const useToy=ep=>{LOOK.soft=ep.look==='toy';if(LOOK.soft&&!toy)toy=film(R,W*K,H*K);if(!LOOK.soft){R.autoClear=true;R.toneMapping=THREE.ACESFilmicToneMapping}};
 let cur=null,curId=null;
-function shot(id){if(curId!==id){cur=SHOTS[id]();curId=id}return cur}
+window.SHOTS=SHOTS;window.T=T;
+function shot(id){if(curId!==id){CAST.length=0;cur=SHOTS[id]();if(cur.flow!==0&&LOOK.soft){let d=3;for(const e in T)for(const s of T[e].shots)if(s.id===id)d=s.dur;flow(cur,d,CAST.slice())}curId=id}return cur}
 window.cues=ep=>(useToy(T[ep]),0)||T[ep].shots.map(s=>{const r=s.id==='road'?{cues:[[0,'whoosh',.5],[1.45,'boom',.8],[1.45,'chime',.8]]}:shot(s.id);return{id:s.id,start:s.start,dur:s.dur,cues:(r.cues||[])}});
 function captions(ep,t){const ch=ep.chunks.find(c=>t>=c.t0&&t<c.t1);if(!ch)return;
  const k=back(ramp(t,ch.t0,ch.t0+.13)),size=94;g.save();g.translate(W/2,1330);g.scale(.8+.2*k,.8+.2*k);g.font=`${size}px Cap`;g.textBaseline='middle';g.lineJoin='round';

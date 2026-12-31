@@ -21,7 +21,7 @@ const lift=c=>{const k=new THREE.Color(c),h={};k.getHSL(h);return k.setHSL(h.h,m
 export function mat(c,o={}){const S=LOOK.soft,k=S+c+JSON.stringify(o);if(!mats.has(k)){const e=o.e?{emissive:o.e,emissiveIntensity:(o.i??1)*(S?.8:1)}:{},m=S?new THREE.MeshStandardMaterial({color:o.raw?c:lift(c),roughness:o.r??.6,metalness:0,...e}):new THREE.MeshToonMaterial({color:c,gradientMap:grad,...e});if(o.flat&&!S)m.flatShading=true;if(o.op){m.transparent=true;m.opacity=o.op}if(o.ds)m.side=THREE.DoubleSide;mats.set(k,m)}return mats.get(k)}
 export const glowMat=(c,op=1)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});
 const geos=new Map();
-export function rb(w,h,d,r=.05){const k=[w,h,d,r,LOOK.soft].join();if(!geos.has(k))geos.set(k,new RoundedBoxGeometry(w,h,d,LOOK.soft?4:2,min(r,w/2.1,h/2.1,d/2.1)));return geos.get(k)}
+export function rb(w,h,d,r=.05){const k=[w,h,d,r,LOOK.soft].join();if(!geos.has(k)){const g=new RoundedBoxGeometry(w,h,d,LOOK.soft?4:2,min(r,w/2.1,h/2.1,d/2.1));g.userData.box=[w,h,d,r];geos.set(k,g)};return geos.get(k)}
 export const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o};
 export const box=(w,h,d,c,x,y,z,r,o)=>mesh(rb(w,h,d,r),typeof c==='object'?c:mat(c,o),x,y,z);
 export const grp=(x=0,y=0,z=0,...k)=>{const g=new THREE.Group();g.position.set(x,y,z);k.length&&g.add(...k);return g};

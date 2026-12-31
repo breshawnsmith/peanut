@@ -88,6 +88,10 @@ def cheer():
         f=rnd.uniform(170,430)*(1+.18*np.sin(np.pi*np.minimum(1,t/rnd.uniform(.5,1.6))))*(1+.012*np.sin(2*np.pi*rnd.uniform(4,7)*t)); s=2*((np.cumsum(f)/R)%1)-1; F1=rnd.uniform(600,1000); x+=(filt(s,F1*.75,F1*1.3)+.5*filt(s,1100,1900))*np.minimum(1,np.maximum(0,t-rnd.uniform(0,.35))/.12)
     x=norm(x)+.18*norm(filt(noise(d),700,3500)); c=ticks(1.5,rnd.uniform(.2,2.2,70),lambda:filt(noise(.05),900,4500)*np.exp(-t_(.05)/.007))[:len(t)]; return norm((x+.5*c)*np.minimum(1,(d-t)/.9))
 # ---- SCP series
+def cstep(seed=0): # one slow step of something made of stone, with grit under it
+    r_=np.random.default_rng(seed+5);n=int(R*.5);t=np.arange(n)/R;x=np.sin(2*np.pi*(52*t-22*t*t))*np.exp(-t*13)*1.1
+    g=sosfilt(butter(2,[700,3800],'band',fs=R,output='sos'),r_.normal(0,1,n))*np.exp(-t*20)*.5;k=sosfilt(butter(2,[180,900],'band',fs=R,output='sos'),r_.normal(0,1,n))*np.exp(-t*32)*1.2
+    return x+g*(r_.random(n)>.35)+k
 def scrape1(d=.42,seed=0): # concrete dragged over stone: short
     t=t_(d); g=.35+.65*np.abs(filt(noise(d),None,26))/.03; g=np.clip(g,0,1.6); return norm((filt(noise(d),90,700)*1.0+.55*filt(noise(d),900,2600))*g*np.minimum(1,t/.03)*np.minimum(1,(d-t)/.09)+.5*sweep(t,70,46,.1)*env(t,.01,.12))
 def scrape():
@@ -125,8 +129,8 @@ def drip():
     t=t_(.4); return norm(sweep(t,900,1500,.018)*np.exp(-t/.03)+.3*np.sin(2*np.pi*620*t)*np.exp(-t/.05))
 def bucket():
     t=t_(.8); return norm(sum(np.sin(2*np.pi*f*t)*np.exp(-t/d) for f,d in((540,.12),(1260,.08),(2210,.05)))*(1+.5*np.sin(2*np.pi*9*t))+.2*filt(noise(.8),1000,4000)*env(t,.002,.02))
-FX={k:v for k,v in globals().items() if callable(v) and k in 'boom thud crack whoosh zap beam chime pop tick growl roar howl steps riser wind heart coin bell drag buzz squelch creak hooves step1 horn fizz sizzle slam shing cheer scrape1 scrape blinkk rain thunder shutter spray hum fork inhale achoo snap marker lock mop drip bucket'.split()}
-G=dict(boom=.62,thud=.42,crack=.36,whoosh=.3,zap=.4,beam=.3,chime=.2,pop=.13,tick=.14,growl=.42,roar=.62,howl=.26,steps=.34,riser=.2,wind=.24,heart=.6,coin=.17,bell=.3,drag=.3,buzz=.12,squelch=.3,creak=.2,hooves=.3,step1=.3,horn=.2,fizz=.22,sizzle=.26,slam=.5,shing=.12,cheer=.26,scrape1=.5,scrape=.5,blinkk=.34,rain=.13,thunder=.55,shutter=.36,spray=.24,hum=.07,fork=.14,inhale=.3,achoo=.6,snap=.42,marker=.24,lock=.4,mop=.24,drip=.24,bucket=.16)
+FX={k:v for k,v in globals().items() if callable(v) and k in 'boom thud crack whoosh zap beam chime pop tick growl roar howl steps riser wind heart coin bell drag buzz squelch creak hooves step1 horn fizz sizzle slam shing cheer scrape1 scrape cstep blinkk rain thunder shutter spray hum fork inhale achoo snap marker lock mop drip bucket'.split()}
+G=dict(boom=.62,thud=.42,crack=.36,whoosh=.3,zap=.4,beam=.3,chime=.2,pop=.13,tick=.14,growl=.42,roar=.62,howl=.26,steps=.34,riser=.2,wind=.24,heart=.6,coin=.17,bell=.3,drag=.3,buzz=.12,squelch=.3,creak=.2,hooves=.3,step1=.3,horn=.2,fizz=.22,sizzle=.26,slam=.5,shing=.12,cheer=.26,scrape1=.5,cstep=.42,scrape=.5,blinkk=.34,rain=.13,thunder=.55,shutter=.36,spray=.24,hum=.07,fork=.14,inhale=.3,achoo=.6,snap=.42,marker=.24,lock=.4,mop=.24,drip=.24,bucket=.16)
 def put(b,x,t,g=1,p=0):
     i=int(t*R)
     if i<0: x=x[-i:]; i=0
@@ -168,7 +172,7 @@ def strings(ns,d,hi=1500):
     e=np.minimum(1,t/.45)*np.minimum(1,(d-t)/.6); return [filt(x,120,hi)*e for x in(L,Q)]
 shk=lambda:filt(noise(.07),5200)*np.exp(-t_(.07)/.018)
 CD=dict(C=(36,[60,64,67,72]),G=(43,[59,62,67,71]),Am=(45,[57,60,64,69]),F=(41,[57,60,65,69]),Dm=(38,[57,62,65,69]),E=(40,[56,59,64,68]),Em=(40,[59,64,67,71]))
-MOOD=[(a,m) for m,l in dict(march='knight ladder duke',arc='magi hear streams plate',epic='eight vow',tense='wind sell a_shift a_coats a_turn a_move',play='a_say',dread='hook arrive threat night hand a_hook a_why a_floor a_watch',sad='prep singular cheer evil a_gone',hush='first years line hours bottom a_cole a_norm',stop='out bleed silent a_cold a_scrape a_last a_both').items() for a in l.split()]; MOOD.sort(key=lambda x:st.get(x[0],(1e9,))[0])
+MOOD=[(a,m) for m,l in dict(march='knight ladder duke',arc='magi hear streams plate',epic='eight vow',tense='wind sell a_shift a_coats a_turn a_move',play='a_say',dread='hook arrive threat night hand a_hook a_why a_floor a_watch a_look a_please',sad='prep singular cheer evil a_gone',hush='first years line hours bottom a_cole a_norm',stop='out bleed silent a_cold a_scrape a_last a_light a_dad').items() for a in l.split()]; MOOD.sort(key=lambda x:st.get(x[0],(1e9,))[0])
 PR=dict(play=(116,'C G Am F C G F G'),sad=(66,'Am F C G'),wonder=(92,'F G Am C'),hush=(60,'Am F'),epic=(132,'Am F C G'),warm=(74,'F G C Am F G C C'),tense=(88,'Am Am Dm E'),stop=(60,'C'),dread=(56,'Am Dm Am E'),march=(92,'Am F Dm E'),arc=(80,'Am F Dm E'))
 TUNE=[(0,76),(1.5,79),(2,76),(3,74),(4,71),(5.5,74),(6,67),(8,72),(9.5,76),(10,72),(11,69),(12,65),(13,69),(14,72),(15,74)]
 def put2(x,t,g):

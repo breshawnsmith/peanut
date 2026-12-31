@@ -496,21 +496,21 @@
   "title": "We're Not Allowed to Blink",
   "look": "toy",
   "accent": "#e8ff3a",
-  "card": 2.5,
+  "card": 3.6,
   "credit": "Based on \"SCP-173\" by Moto42, from the SCP Wiki (scpwiki.com/scp-173). CC BY-SA 3.0.",
   "hold": {
-   "a_hook": 0.55,
+   "a_hook": 0.75,
    "a_say": 0.4,
    "a_din1": 0.25,
    "a_din2": 0.9,
-   "a_wed": 1.0,
+   "a_wed": 1.1,
    "a_photo": 1.5,
    "a_why": 0.6,
-   "a_made": 0.35,
-   "a_move": 1.3,
+   "a_made": 0.6,
+   "a_move": 1.55,
    "a_shift": 0.65,
    "a_cole": 0.35,
-   "a_cold": 1.7,
+   "a_cold": 1.75,
    "a_gone": 1.25,
    "a_neck": 0.9,
    "a_coats": 0.25,
@@ -518,16 +518,19 @@
    "a_r2": 0.35,
    "a_r3": 0.4,
    "a_floor": 0.45,
-   "a_scrape": 1.1,
+   "a_scrape": 1.3,
    "a_norm": 0.25,
    "a_stop": 0.6,
-   "a_last": 1.3,
+   "a_last": 1.9,
    "a_turn": 0.5,
    "a_lock": 0.8,
    "a_watch": 0.5,
-   "a_almost": 0.7,
-   "a_both": 0.75,
-   "a_oh": 1.0
+   "a_almost": 0.45,
+   "a_light": 1.75,
+   "a_dad": 0.9,
+   "a_look": 1.0,
+   "a_tears": 1.0,
+   "a_please": 2.3
   },
   "lines": [
    [
@@ -536,7 +539,7 @@
    ],
    [
     "a_say",
-    "So if you have to blink, you say it out loud first."
+    "I'm Nell. If you have to blink, you say it out loud first."
    ],
    [
     "a_din1",
@@ -642,13 +645,25 @@
     "And I was almost done."
    ],
    [
-    "a_both",
-    "Blinking.",
-    "both"
+    "a_light",
+    "Then, the light blinked."
    ],
    [
-    "a_oh",
-    "Oh."
+    "a_dad",
+    "Nell, don't move.",
+    "dad"
+   ],
+   [
+    "a_look",
+    "As long as they're looking, it can't move."
+   ],
+   [
+    "a_tears",
+    "But Dad's eyes are watering. And Mrs. Cole has a cold."
+   ],
+   [
+    "a_please",
+    "So please, keep looking. Don't blink."
    ]
   ]
  }

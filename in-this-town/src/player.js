@@ -8,7 +8,7 @@ const [b1,x1]=mk(W/5,H/5),[b2,x2]=mk(W/24,H/24);
 const T=await(await fetch('/timeline.json')).json();await document.fonts.load('80px Cap');await document.fonts.load('80px Rd');
 let toy=null;const useToy=ep=>{LOOK.soft=ep.look==='toy';LOOK.lite=ep===T.scp173||ep===T._b;if(LOOK.soft&&!toy)toy=film(R,W*K,H*K);if(!LOOK.soft){R.autoClear=true;R.toneMapping=THREE.ACESFilmicToneMapping}};
 let cur=null,curId=null;
-window.SHOTS=SHOTS;window.T=T;
+window.SHOTS=SHOTS;window.T=T;window.SHOT=()=>cur;
 function shot(id){if(curId!==id){CAST.length=0;cur=SHOTS[id]();if(cur.flow!==0&&LOOK.soft){let d=3;for(const e in T)for(const s of T[e].shots)if(s.id===id)d=s.dur;flow(cur,d,CAST.slice())}curId=id}return cur}
 window.cues=ep=>(useToy(T[ep]),0)||T[ep].shots.map(s=>{const r=s.id==='road'?{cues:[[0,'whoosh',.5],[1.45,'boom',.8],[1.45,'chime',.8]]}:shot(s.id);return{id:s.id,start:s.start,dur:s.dur,cues:(r.cues||[])}});
 function captions(ep,t){const ch=ep.chunks.find(c=>t>=c.t0&&t<c.t1);if(!ch)return;

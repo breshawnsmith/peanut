@@ -148,9 +148,11 @@ scp173_card:K.endCard('SCP-173','OBJECT CLASS: EUCLID',['Based on “SCP-173” 
 function cup(c='#f0ece0'){const g=grp(0,-.06,.24,mesh(new THREE.CylinderGeometry(.09,.075,.2,18),pm(c)));return g}
 function celldoor(){return grp(-1.12,1.66,-3.46,B(2.2,3.3,.16,surf('#687177','rust',{s:.6,b:1}),1.1,0,0,.04),B(1.7,.16,.1,'#4a5258',1.1,.8,.1,.03),B(1.7,.16,.1,'#4a5258',1.1,-.8,.1,.03),B(.1,.6,.14,surf('#4c5154','rust',{s:1.6,r:.4}),1.9,0,.12,.03))}
 // mopping: the whole body works, both hands stay on the pole
-function sweep(p,m,t,f=7,x=.1,z=1.05){const k=sin(t*f),v=cos(t*f);p.idle(t,1,p.base,'i_neutral');p.lean(.20,-.05*k).curl(.14,.22*k,-.05*k);p.T.position.x+=.05*k;p.turn(.12*k,.1,0,.6);m.position.set(x+.38*k,.03+.02*max(0,v),z);m.rotation.set(-.24,0,.17*k+.10)}
-function grip(p,m){m.updateMatrixWorld(true);const a=m.localToWorld(V(0,1.42,0)),b=m.localToWorld(V(0,1.05,0));p.reach(-1,a.x,a.y,a.z,1,.6);p.reach(1,b.x,b.y,b.z,1,.6)}
-function clean(N,m,t){N.at(-.35,.5,.12);N.set({eyes:'open',look:[.3,-1],mouth:'flat',brow:'sad'});sweep(N,m,t,6.6,.0,1.2)}
+function sweep(p,m,t,f=7){const k=sin(t*f),v=cos(t*f);p.idle(t,1,p.base,'i_neutral');p.lean(.20,-.05*k).curl(.13,.20*k,-.05*k);p.T.position.x+=.05*k;p.turn(.12*k,.1,0,.6);
+ // the pole runs from the upper hand, across the body, down to the floor
+ p.g.updateMatrixWorld(true);const b=p.g.localToWorld(V(.46+.36*k,.03+.02*max(0,v),.98-.10*k)),u=p.g.localToWorld(V(-.10+.06*k,1.34,.60));m.position.copy(b);m.quaternion.setFromUnitVectors(V(0,1,0),u.sub(b).normalize())}
+function grip(p,m,hi=1.45,lo=1.0){m.updateMatrixWorld(true);const a=m.localToWorld(V(0,hi,0)),b=m.localToWorld(V(0,lo,0));p.reach(-1,a.x,a.y,a.z,1,.7);p.reach(1,b.x,b.y,b.z,1,.7)}
+function clean(N,m,t){N.at(-.35,.5,.12);N.set({eyes:'open',look:[.3,-1],mouth:'flat',brow:'sad'});sweep(N,m,t,6.6)}
 // scratches it has left on the back wall
 function marks(S){const m=panel(3.4,2.6,(g,W,H)=>{for(let i=0;i<46;i++){const x=W*(.08+.8*hash(i*3)),y=H*(.02+.5*hash(i*7)),l=H*(.2+.35*hash(i*11)),sl=(hash(i*5)-.5)*90;for(let k=0;k<4;k++){const a=hash(i*13+k);g.strokeStyle=i%5?`rgba(205,205,198,${.25+.4*a})`:`rgba(96,34,24,${.5+.3*a})`;g.lineWidth=2+4*a;g.beginPath();g.moveTo(x+k*17,y+a*26);g.quadraticCurveTo(x+k*17+sl*.3,y+l*.5,x+k*17+sl,y+l*(.8+.3*a));g.stroke()}}});m.position.set(-.8,1.9,-3.835);S.add(m);return m}
 // dragging its hands down the wall, one after the other, swaying with it. turn: 0 busy, 1 has noticed you

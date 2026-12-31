@@ -499,47 +499,60 @@
   "card": 3.6,
   "credit": "Based on \"SCP-173\" by Moto42, from the SCP Wiki (scpwiki.com/scp-173). CC BY-SA 3.0.",
   "hold": {
-   "a_hook": 0.75,
-   "a_say": 0.4,
+   "a_hook": 0.62,
+   "a_say": 0.35,
    "a_din1": 0.25,
-   "a_din2": 0.9,
-   "a_wed": 1.1,
-   "a_photo": 1.5,
-   "a_why": 0.6,
-   "a_made": 0.6,
-   "a_move": 1.55,
-   "a_shift": 0.65,
-   "a_cole": 0.35,
+   "a_din2": 0.8,
+   "a_wed": 1.0,
+   "a_photo": 1.45,
+   "a_why": 0.12,
+   "a_made": 0.25,
+   "a_move": 1.7,
+   "b_watch": 0.12,
+   "b_turns": 0.45,
+   "b_tired": 0.75,
+   "a_cole": 0.4,
    "a_cold": 1.75,
-   "a_gone": 1.25,
-   "a_neck": 0.9,
-   "a_coats": 0.25,
-   "a_r1": 0.35,
-   "a_r2": 0.35,
-   "a_r3": 0.4,
-   "a_floor": 0.45,
-   "a_scrape": 1.3,
-   "a_norm": 0.25,
+   "a_gone": 1.15,
+   "a_neck": 0.85,
+   "a_coats": 0.75,
+   "c_quiet": 0.9,
+   "c_blink": 2.3,
+   "c_sleep": 1.6,
+   "c_nice": 1.5,
+   "d_study": 0.35,
+   "d_pick": 0.05,
+   "d_you": 0.55,
+   "d_one": 0.1,
+   "a_floor": 0.6,
+   "d_twins": 3.4,
+   "d_int": 0.8,
+   "d_dark": 3.3,
+   "d_wrote": 1.0,
+   "a_scrape": 1.2,
+   "a_norm": 0.1,
    "a_stop": 0.6,
    "a_last": 1.9,
-   "a_turn": 0.5,
-   "a_lock": 0.8,
-   "a_watch": 0.5,
-   "a_almost": 0.45,
-   "a_light": 1.75,
+   "a_turn": 0.4,
+   "a_lock": 0.75,
+   "d_begin": 0.6,
+   "a_watch": 0.35,
+   "a_almost": 0.5,
+   "a_light": 1.8,
    "a_dad": 0.9,
-   "a_look": 1.0,
-   "a_tears": 1.0,
+   "a_look": 0.7,
+   "a_tears": 0.7,
+   "e_knew": 1.2,
    "a_please": 2.3
   },
   "lines": [
    [
     "a_hook",
-    "In this town, we're not allowed to blink at the same time."
+    "So, in this town, we're not allowed to blink at the same time."
    ],
    [
     "a_say",
-    "I'm Nell. If you have to blink, you say it out loud first."
+    "I'm Nell, by the way. And if you've gotta blink, you have to say it out loud first."
    ],
    [
     "a_din1",
@@ -558,27 +571,35 @@
    ],
    [
     "a_photo",
-    "This is my school photo."
+    "And this is my school photo."
    ],
    [
     "a_why",
-    "It's because of the statue."
+    "It's all because of the statue."
    ],
    [
     "a_made",
-    "It's made of concrete, and metal bars, and spray paint. Nobody knows who made it."
+    "It's just concrete and metal bars. Nobody even knows who made it."
    ],
    [
     "a_move",
-    "And it only moves when nobody's looking."
+    "But the second nobody's looking at it, it moves."
    ],
    [
-    "a_shift",
-    "So somebody is always looking."
+    "b_watch",
+    "So somebody always had to watch it. All day, all night, three people at a time."
+   ],
+   [
+    "b_turns",
+    "That way, when one of you blinks, there's still two people staring."
+   ],
+   [
+    "b_tired",
+    "I did my first shift when I was six. And honestly, nobody here had ever slept a whole night."
    ],
    [
     "a_cole",
-    "One night, it was just Mr. Cole."
+    "Then one night, the other two fell asleep. So it was just Mr. Cole."
    ],
    [
     "a_cold",
@@ -586,7 +607,7 @@
    ],
    [
     "a_gone",
-    "Now we don't have a Mr. Cole."
+    "So, yeah. We don't have a Mr. Cole anymore."
    ],
    [
     "a_neck",
@@ -594,27 +615,65 @@
    ],
    [
     "a_coats",
-    "The next day, men in white coats came. They locked it in a box. And they gave us three rules."
+    "The next day, these men in white coats showed up. And they locked it in a box."
    ],
    [
-    "a_r1",
-    "Three people go in."
+    "c_quiet",
+    "And for the first time in my whole life, nobody had to look at it."
    ],
    [
-    "a_r2",
-    "Two of them watch."
+    "c_blink",
+    "So we all just closed our eyes. At the same time."
    ],
    [
-    "a_r3",
-    "And one of them cleans."
+    "c_sleep",
+    "And then the whole town slept, for like two days."
+   ],
+   [
+    "c_nice",
+    "Best two days ever."
+   ],
+   [
+    "d_study",
+    "But the men didn't just want to lock it up. They wanted to study it. And us."
+   ],
+   [
+    "d_pick",
+    "So every morning, they'd pick three people."
+   ],
+   [
+    "d_you",
+    "You. You. And you.",
+    "man"
+   ],
+   [
+    "d_one",
+    "Test one was easy. Two people watch, and one person cleans the floor."
    ],
    [
     "a_floor",
-    "Because there's always something red on the floor. And nobody knows where it comes from."
+    "There's always something red on the floor, and nobody knows where it comes from."
+   ],
+   [
+    "d_twins",
+    "For test four, they sent in the Miller twins. Turns out, twins blink at the same time."
+   ],
+   [
+    "d_int",
+    "Interesting.",
+    "man"
+   ],
+   [
+    "d_dark",
+    "For test nine, they turned off the lights. Just for one second."
+   ],
+   [
+    "d_wrote",
+    "And the men just wrote it down."
    ],
    [
     "a_scrape",
-    "At night, you can hear it scraping around in there."
+    "At night, you could hear it scraping around in there."
    ],
    [
     "a_norm",
@@ -622,23 +681,28 @@
    ],
    [
     "a_stop",
-    "They said, worry when it stops."
+    "They said to worry if it ever stops."
    ],
    [
     "a_last",
-    "Last night, it stopped."
+    "And last night, it stopped."
    ],
    [
     "a_turn",
-    "And today, it's our turn to clean."
+    "And this morning, they picked us."
    ],
    [
     "a_lock",
-    "They always lock the door behind us."
+    "They always lock the door behind you."
+   ],
+   [
+    "d_begin",
+    "Begin test twelve.",
+    "man"
    ],
    [
     "a_watch",
-    "Dad watches. Mrs. Cole watches. I clean."
+    "So Dad watches, and Mrs. Cole watches, and I clean."
    ],
    [
     "a_almost",
@@ -646,7 +710,7 @@
    ],
    [
     "a_light",
-    "Then, the light blinked."
+    "And then, the lights went out."
    ],
    [
     "a_dad",
@@ -655,15 +719,19 @@
    ],
    [
     "a_look",
-    "As long as they're looking, it can't move."
+    "As long as they're looking at it, it can't move."
    ],
    [
     "a_tears",
-    "But Dad's eyes are watering. And Mrs. Cole has a cold."
+    "But Dad's eyes are watering, and Mrs. Cole has a cold."
+   ],
+   [
+    "e_knew",
+    "And the men knew that. That's why they picked her."
    ],
    [
     "a_please",
-    "So please, keep looking. Don't blink."
+    "So please, just keep looking. Don't blink."
    ]
   ]
  }
